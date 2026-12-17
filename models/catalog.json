@@ -2,6 +2,31 @@
   "schema": 1,
   "models": [
     {
+      "id": "tron-7-0-elite",
+      "name": "TRON 7.0 ELITE – Shock Blue / White / Orange",
+      "manufacturer": "TRON Helicopters",
+      "description": "Mitgeliefertes, eigenständig modelliertes 3D-Vorschaumodell des TRON 7.0 ELITE. Visuelle Annäherung, kein Original-CAD.",
+      "author": "Rotorflight Heli Visualizer",
+      "license": "Eigenständiges Projekt-Vorschaumodell; keine Drittanbieter-CAD-Geometrie",
+      "file": "tron-7-0-elite.gltf",
+      "preset": {
+        "target": "both",
+        "autoScale": true,
+        "scale": 1,
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "pivot": "original"
+      }
+    },
+    {
       "id": "generic-demo",
       "name": "Generic RC Helicopter – Demo",
       "manufacturer": "Generic",
@@ -13,8 +38,16 @@
         "target": "both",
         "autoScale": true,
         "scale": 1,
-        "rotation": [0, 0, 0],
-        "position": [0, 0, 0],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
         "pivot": "original"
       }
     }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 — Beta
+- Added selectable, self-contained TRON 7.0 ELITE 3D visual approximation in Shock Blue / White / Orange.
+- Includes the procedural geometry source and rendered before/after comparison from an actual test patch.
+- Original generic demo remains available.
+
 ## 1.2.0 — Beta
 - Added searchable offline shared catalogue and personal model library.
 - Save and reload model geometry, scale, rotation, pivot, position and CW/CCW selection.

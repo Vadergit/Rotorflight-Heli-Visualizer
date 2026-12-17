@@ -4,32 +4,30 @@ Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** a
 
 ## Vorschau – vom Jet Ranger zum TRON 7.0 ELITE
 
-| Original – Jet Ranger | Zielvorstellung – TRON 7.0 ELITE |
+| Original – Jet Ranger | Ausgetauscht – TRON 7.0 ELITE |
 |:---:|:---:|
-| ![Originales Jet-Ranger-Modell von Rotorflight](docs/preview/original.jpg) | [![Offizielles Produktbild TRON 7.0 ELITE Shock Blue/White/Orange](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg)](https://tronhelicopters.com/new-7-0-elite/) |
+| ![Originales Jet-Ranger-3D-Modell von Rotorflight](docs/preview/original.jpg) | ![TRON 7.0 ELITE als tatsächlich gepatchtes 3D-Modell](docs/preview/tron-7-0-elite.jpg) |
 
-Das rechte Bild zeigt den [TRON 7.0 ELITE](https://tronhelicopters.com/new-7-0-elite/) als gewünschtes Custom-Modell. Es handelt sich um das offizielle Produktbild, nicht um einen Screenshot eines bereits installierten 3D-Modells. Für die auswählbare Modellbibliothek wird noch eine freigegebene 3D-Datei benötigt. Das Bild wird von der Herstellerwebsite geladen; der Visualizer selbst funktioniert vollständig offline.
+Beide Ansichten wurden aus echten 3D-Modelldaten mit identischer Kameraperspektive und Beleuchtung gerendert, nicht aus Produktfotos. Links aus dem [originalen Rotorflight-2.3.0-Modell](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models), rechts aus der nachweislich gepatchten glTF-Datei einer isolierten Testkopie. Es sind keine Live-Screenshots aus dem Rotorflight-GUI.
+
+**Der TRON 7.0 ELITE ist direkt in der Modellbibliothek auswählbar.** Das [enthaltene glTF-3D-Modell](models/tron-7-0-elite.gltf) ist drehbar, skalierbar, exportierbar und offline installierbar. Es ist eine eigenständig erstellte visuelle Annäherung an den [TRON 7.0 ELITE in Shock Blue / White / Orange](https://tronhelicopters.com/new-7-0-elite/), kein originales Produktions-CAD. Der [Blender-Generator](tools/make-tron-elite.py) ist im Repository enthalten; zur Verwendung des Visualizers ist Blender nicht erforderlich.
 
 <details>
-<summary>Nachweis des tatsächlichen Modellaustauschs – mitgeliefertes Demomodell</summary>
+<summary>Alternatives generisches Demomodell</summary>
 
-| Original – Jet Ranger | Ausgetauscht – Generic RC Helicopter Demo |
-|:---:|:---:|
-| ![Originales Jet-Ranger-Modell von Rotorflight](docs/preview/original.jpg) | ![Ausgetauschtes Demo-Modell nach dem Patchen](docs/preview/custom.jpg) |
-
-Links aus der [originalen Rotorflight-2.3.0-Modelldatei](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models) gerendert. Rechts aus der tatsächlichen glTF-Datei nach dem Patchen einer separaten Testkopie mit dem mitgelieferten Demo-Modell. Identische Kameraperspektive und Beleuchtung. Dies sind Modellrenderings, keine Live-Screenshots aus dem Rotorflight-GUI. Das originale Modell ist nicht Teil der mitgelieferten Modellbibliothek.
+![Generisches RC-Helikoptermodell nach dem Patchen](docs/preview/custom.jpg)
 
 </details>
 
 ## Download
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.2.0 (Beta).
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.3.0 (Beta).
 
 ## Windows
 
 1. Rotorflight schliessen. `Start-Windows.cmd` doppelklicken.
 2. Rotorflight-Installationsordner auswählen (oder direkt `resources/models`).
-3. Eigenes GLB-/glTF-/STL-/OBJ-Modell importieren. Bei glTF alle zugehörigen Dateien auswählen.
+3. In der Modellbibliothek **TRON 7.0 ELITE** wählen oder ein eigenes GLB-/glTF-/STL-/OBJ-Modell importieren. Bei glTF alle zugehörigen Dateien auswählen.
 4. Grösse, Ausrichtung und Position in der interaktiven Vorschau einstellen.
 5. CW, CCW oder beide Drehrichtungen wählen.
 6. **Modell in Rotorflight einsetzen** drücken und Rotorflight neu starten.
@@ -40,7 +38,7 @@ Wenn die Installation unter «Programme» geschützt ist: **Patch-Datei exportie
 
 1. `Start-macOS.command` oder die HTML-Datei in Chrome/Edge öffnen.
 2. Optional den Modellordner der offiziellen App als Referenz wählen. Im Finder findest du ihn über «Paketinhalt zeigen» → `Contents/Resources/app.nw/resources/models`. Falls der Browser dort keinen Ordner wählen lässt, diesen Schritt überspringen.
-3. Modell importieren, Grösse und Ausrichtung einstellen und **Patch-Datei exportieren**.
+3. **TRON 7.0 ELITE** in der Modellbibliothek wählen oder eigenes Modell importieren, Grösse und Ausrichtung einstellen und **Patch-Datei exportieren**.
 4. `Mac-Patch-Assistant.command` ausführen, «Modell installieren» wählen.
 5. Die Patch-Datei und deine originale Rotorflight-App auswählen.
 6. Einen beschreibbaren Zielordner wählen, z. B. den Schreibtisch. Der Assistent kopiert den **offiziellen Rotorflight-Build**, tauscht nur die ausgewählten glTF-Modelldaten in der Kopie und signiert diese lokal neu. Die Original-App bleibt unverändert.
@@ -52,7 +50,7 @@ Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal
 
 ## 3D-Modellbibliothek
 
-- **Mitgeliefert:** Fertige 3D-Modelle können direkt ausgewählt und in Rotorflight installiert werden. Aktuell ist ein generisches, eigens erstelltes Demo-Modell enthalten.
+- **Mitgeliefert:** Fertige 3D-Modelle können direkt ausgewählt und in Rotorflight installiert werden. Aktuell sind der TRON 7.0 ELITE (visuelle Annäherung) und ein generisches RC-Helikopter-Demomodell enthalten.
 - **Meine Modelle:** Eigene CAD-Modelle importieren, ausrichten und mit den Einstellungen speichern. Beim nächsten Laden sind Skalierung, Drehpunkt, Position, Ausrichtung und CW/CCW wieder eingestellt.
 - Die Bibliothek lässt sich nach Name oder Hersteller durchsuchen und als `.rflibrary` exportieren, auf einem anderen Computer importieren oder weitergeben.
 - Bestehende `.rfmodel`-Patch-Dateien können ebenfalls importiert werden.

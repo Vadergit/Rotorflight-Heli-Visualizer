@@ -8,6 +8,14 @@ This is an independent, unofficial visual customization tool. It does **not** ma
 
 [Deutsch / German instructions](README.de.md) · [Download / Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) · [Report a problem](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/issues)
 
+## Before and after
+
+| Original Rotorflight model – Jet Ranger | Replaced model – Generic RC Helicopter demo |
+|:---:|:---:|
+| ![Original Rotorflight Jet Ranger, rendered from the original glTF](docs/preview/original.jpg) | ![Generic RC helicopter after applying a model patch, rendered from the replaced glTF](docs/preview/custom.jpg) |
+
+The left image was rendered from the [original Rotorflight 2.3.0 Jet Ranger asset](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models). The right image was rendered from the actual model file after applying the included demo through Heli Visualizer to an isolated copy of the original resources. Both use the same camera and lighting setup. These are model renders, not live Rotorflight GUI screenshots. The original Rotorflight model is not included in the tool's catalogue.
+
 ## Features
 
 | Feature | Windows | macOS |

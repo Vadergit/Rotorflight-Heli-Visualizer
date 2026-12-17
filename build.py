@@ -18,7 +18,7 @@ FILES = [
     "Rotorflight-Heli-Visualizer.html", "Start-Windows.cmd", "Windows-Patch-Assistant.cmd",
     "Windows-Patch-Assistant.ps1", "Start-macOS.command", "Mac-Patch-Assistant.command",
     "src/macos-assistant.js", "README.md", "README.de.md", "VERSION",
-    "CHANGELOG.md",
+    "CHANGELOG.md", "docs/preview/original.jpg", "docs/preview/custom.jpg",
 ]
 
 def model_catalog():

@@ -2,6 +2,14 @@
 
 Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** aus. Du verwendest weiterhin die normale Rotorflight-Installation. Kein eigener Build, keine Änderung der Flugcontroller-Einstellungen oder der Firmware.
 
+## Vorher und nachher
+
+| Original – Jet Ranger | Ausgetauscht – Generic RC Helicopter Demo |
+|:---:|:---:|
+| ![Originales Jet-Ranger-Modell von Rotorflight](docs/preview/original.jpg) | ![Ausgetauschtes Demo-Modell nach dem Patchen](docs/preview/custom.jpg) |
+
+Links aus der [originalen Rotorflight-2.3.0-Modelldatei](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models) gerendert. Rechts aus der tatsächlichen glTF-Datei nach dem Patchen einer separaten Testkopie mit dem mitgelieferten Demo-Modell. Identische Kameraperspektive und Beleuchtung. Dies sind Modellrenderings, keine Live-Screenshots aus dem Rotorflight-GUI. Das originale Modell ist nicht Teil der mitgelieferten Modellbibliothek.
+
 ## Download
 
 [GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.2.0 (Beta).

@@ -19,8 +19,10 @@ FILES = [
     "Windows-Patch-Assistant.ps1", "Start-macOS.command", "Mac-Patch-Assistant.command",
     "src/macos-assistant.js", "README.md", "README.de.md", "VERSION",
     "CHANGELOG.md", "docs/preview/original.jpg", "docs/preview/custom.jpg", "docs/preview/tron-7-0-elite.jpg",
+    "docs/preview/tron-7-0-elite-side.jpg", "docs/preview/tron-7-0-elite-opposite.jpg",
     "models/catalog.json", "models/tron-7-0-elite.gltf", "models/generic-demo.gltf",
-    "tools/convert-elite-stl.py",
+    "tools/convert-elite-stl.py", "tools/simplify-elite-canopy.py",
+    "tools/prepare-elite-textures.py", "tools/merge-elite-canopy.py",
 ]
 
 def model_catalog():

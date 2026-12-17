@@ -4,15 +4,26 @@ Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** a
 
 ## Vorschau – vom Jet Ranger zum TRON 7.0 ELITE
 
-| Original – Jet Ranger | Ausgetauscht – TRON 7.0 ELITE Originalbaugruppe (ohne Haube) |
+| Original – Jet Ranger | Ausgetauscht – TRON 7.0 ELITE mit Originalhaube |
 |:---:|:---:|
 | ![Originales Jet-Ranger-3D-Modell von Rotorflight](docs/preview/original.jpg) | ![TRON 7.0 ELITE als tatsächlich gepatchtes 3D-Modell](docs/preview/tron-7-0-elite.jpg) |
 
 Beide Ansichten wurden aus echten 3D-Modelldaten mit identischer Kameraperspektive und Beleuchtung gerendert, nicht aus Produktfotos. Links aus dem [originalen Rotorflight-2.3.0-Modell](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models), rechts aus der nachweislich gepatchten glTF-Datei einer isolierten Testkopie. Es sind keine Live-Screenshots aus dem Rotorflight-GUI.
 
-**Die TRON-7.0-ELITE-Originalbaugruppe ist direkt in der Modellbibliothek auswählbar.** Das [enthaltene glTF-3D-Modell](models/tron-7-0-elite.gltf) stammt aus der originalen STL-Baugruppe des TRON-Mitinhabers. Es ist kein frei interpretiertes Modell mehr. Für die Darstellung wurde die Geometrie von 5’580’498 auf 57’563 Dreiecke reduziert. Die Sichtbarkeitsprüfung hat keine vollständig verdeckten Baugruppenabschnitte gefunden. Die ursprüngliche Produktions-STL wird nicht veröffentlicht. Heckflosse, Heckrohr und Landegestell orientieren sich farblich an der [offiziellen ELITE-Referenz](https://tronhelicopters.com/new-7-0-elite/).
+**Der TRON 7.0 ELITE ist direkt in der Modellbibliothek auswählbar.** Das [enthaltene glTF-3D-Modell](models/tron-7-0-elite.gltf) stammt aus der originalen Baugruppen-STL **und der originalen Hauben-STL** des TRON-Mitinhabers. Die Haube wurde an den tatsächlichen Befestigungspunkten ausgerichtet. Für die Darstellung wurde die Tessellierung von 5’660’632 auf 73’563 Dreiecke reduziert. Die Produktions-STLs werden nicht veröffentlicht.
 
-**Umfang:** Die bereitgestellte Baugruppe enthält Chassis, Rotorkopf, Heck und Landegestell, jedoch keine Haube und keine Rotorblätter. Diese Flächen werden nicht erfunden. Separate Originaldateien können später ergänzt werden. Das [Konvertierungsskript](tools/convert-elite-stl.py) ist enthalten; zur Verwendung des Visualizers ist Blender nicht erforderlich.
+Die [offizielle TRON-Seitenansicht](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg) wurde als echte Oberflächentextur auf Haube und Heckrohr projiziert, einschliesslich Originalschriftzügen. Es ist ein drehbares 3D-Modell und kein 2D-Produktbild. Die gegenüberliegende Seite und Oberseite sind aus der verfügbaren Seitenreferenz abgeleitet; originales UV-Artwork dafür liegt nicht vor. Die bereitgestellte Baugruppe enthält keine Rotorblätter.
+
+Die Konvertierungsskripte und die [Texturaufbereitung](tools/prepare-elite-textures.py) sind im Repository enthalten. Zur Nutzung des Visualizers ist Blender nicht erforderlich.
+
+<details>
+<summary>Beide Seiten des tatsächlich texturierten 3D-Modells</summary>
+
+![3D-Rendering der Referenzseite](docs/preview/tron-7-0-elite-side.jpg)
+
+![3D-Rendering der abgeleiteten Gegenseite](docs/preview/tron-7-0-elite-opposite.jpg)
+
+</details>
 
 <details>
 <summary>Alternatives generisches Demomodell</summary>
@@ -23,7 +34,7 @@ Beide Ansichten wurden aus echten 3D-Modelldaten mit identischer Kameraperspekti
 
 ## Download
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.4.0 (Beta).
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.5.0 (Beta).
 
 ## Windows
 
@@ -52,7 +63,7 @@ Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal
 
 ## 3D-Modellbibliothek
 
-- **Mitgeliefert:** Fertige 3D-Modelle können direkt ausgewählt und in Rotorflight installiert werden. Aktuell sind die originale TRON-7.0-ELITE-Baugruppe (ohne Haube) und ein generisches RC-Helikopter-Demomodell enthalten.
+- **Mitgeliefert:** Fertige 3D-Modelle können direkt ausgewählt und in Rotorflight installiert werden. Aktuell sind der originale TRON 7.0 ELITE mit Haube und ein generisches RC-Helikopter-Demomodell enthalten.
 - **Meine Modelle:** Eigene CAD-Modelle importieren, ausrichten und mit den Einstellungen speichern. Beim nächsten Laden sind Skalierung, Drehpunkt, Position, Ausrichtung und CW/CCW wieder eingestellt.
 - Die Bibliothek lässt sich nach Name oder Hersteller durchsuchen und als `.rflibrary` exportieren, auf einem anderen Computer importieren oder weitergeben.
 - Bestehende `.rfmodel`-Patch-Dateien können ebenfalls importiert werden.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 — Beta
+- Integrated the supplied original TRON 7.0 ELITE canopy geometry, aligned using the actual mounting positions.
+- The manufacturer side-view artwork is projected onto the 3D canopy and tail boom, including branding. The opposite and top graphics are derived from that reference.
+- Updated the original-versus-replacement renders using the installed test glTF.
+- Added texture-derived colours to the offline model preview; the Rotorflight patch contains full embedded textures.
+- Original STL production files and unmodified product photograph are not distributed. Rotor blades were not supplied.
+
 ## 1.4.0 — Beta
 - Replaced the freely modelled TRON example with the supplied actual manufacturer assembly.
 - Optimised CAD tessellation for real-time display; original STL is not distributed.

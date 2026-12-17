@@ -1,6 +1,6 @@
 {
   "name": "rotorflight-heli-visualizer",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "productName": "Rotorflight Heli Visualizer",
   "description": "Customize the helicopter model in the official Rotorflight Configurator",
   "author": "Vadergit",
@@ -11,6 +11,7 @@
     "start": "npm run prepare:desktop && electron .",
     "test": "node tests/desktop.test.cjs",
     "build:win": "npm run prepare:desktop && electron-builder --win nsis --x64 --publish never",
+    "build:mac:compact": "bash mac/build.sh",
     "build:mac": "npm run prepare:desktop && electron-builder --mac dmg --x64 --arm64 --publish never"
   },
   "devDependencies": {

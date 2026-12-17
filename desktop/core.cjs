@@ -54,3 +54,42 @@ async function winExecutable(dir){
 async function canWrite(dir){const p=path.join(dir,'.rfhv-'+crypto.randomUUID()+'.tmp');try{await fs.writeFile(p,'',{flag:'wx'});await fs.unlink(p);return true}catch(e){if(['EACCES','EPERM','EROFS'].includes(e.code))return false;throw e}}
 async function customDestination(source,folder){const base=path.basename(source,'.app').replace(/ - (Custom|Restored)( \d+)?$/,'');await fs.mkdir(folder,{recursive:true});for(let n=1;n<1000;n++){const p=path.join(folder,base+' - Custom'+(n===1?'':' '+n)+'.app');try{await fs.lstat(p)}catch(e){if(e.code==='ENOENT')return p;throw e}}throw Error('Zu viele Custom-App-Kopien.')}
 module.exports={NAMES,hash,modelDir,macCandidates,inspect,validatePatch,winExecutable,canWrite,customDestination,regular};
+
+// Only for writable NW.js bundles whose resources are not sealed.
+async function directModels(dir,patch=null){
+ const m=await manifest(dir), before=new Map(), after=new Map();
+ const backup=path.join(dir,MANIFEST);
+ const old=await regular(backup)?await read(backup):null;
+ if(patch)patch=validatePatch(patch);
+ for(const n of NAMES){
+  const file=path.join(dir,n), bytes=await read(file), h=hash(bytes), r=m.files[n];
+  if(r&&h!==r.originalHash&&h!==r.patchedHash)throw Error('Extern geändert: '+n);
+  if(patch?!patch.targets.includes(n):!r)continue;
+  before.set(file,bytes);
+  if(patch){
+   m.files[n]={original:r?r.original:bytes.toString('base64'),originalHash:r?r.originalHash:h,patchedHash:patch.sha256};
+   after.set(file,Buffer.from(patch.gltf,'base64'));
+  }else after.set(file,Buffer.from(r.original,'base64'));
+ }
+ const temp=await fs.mkdtemp(path.join(dir,'.rfhv-'));
+ async function replace(file,bytes){
+  const stage=path.join(temp,path.basename(file));
+  await fs.writeFile(stage,bytes);
+  await fs.rename(stage,file);
+ }
+ const written=[];
+ try{
+  if(patch)await replace(backup,Buffer.from(JSON.stringify(m)));
+  for(const [file,bytes] of after){
+   if(!(await read(file)).equals(before.get(file)))throw Error('Modell wurde zwischenzeitlich geändert.');
+   await replace(file,bytes);written.push(file);
+   if(!(await read(file)).equals(bytes))throw Error('Schreibprüfung fehlgeschlagen.');
+  }
+  if(!patch&&old)await fs.unlink(backup);
+ }catch(e){
+  for(const file of written)await replace(file,before.get(file));
+  if(patch){if(old)await replace(backup,old);else await fs.rm(backup,{force:true})}
+  throw e;
+ }finally{await fs.rm(temp,{recursive:true,force:true})}
+}
+module.exports.directModels=directModels;

@@ -34,16 +34,17 @@ Die Konvertierungsskripte, die [Texturaufbereitung](tools/prepare-elite-textures
 
 ## Download und Installation
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) öffnen und die passende Installationsdatei herunterladen (v1.7.0 Beta, sobald der automatische Build erfolgreich ist):
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) öffnen und die passende Installationsdatei herunterladen (v1.8.0 Beta, sobald der automatische Build erfolgreich ist):
 
 | Betriebssystem | Datei |
 |---|---|
-| Windows 10 / 11, 64 Bit | `Rotorflight-Heli-Visualizer-1.7.0-win-x64-Setup.exe` |
-| macOS Apple Silicon (M1, M2, M3, …) | `Rotorflight-Heli-Visualizer-1.7.0-mac-arm64.dmg` |
-| macOS Intel | `Rotorflight-Heli-Visualizer-1.7.0-mac-x64.dmg` |
+| Windows 10 / 11, 64 Bit | `Rotorflight-Heli-Visualizer-1.8.0-win-x64-Setup.exe` |
+| macOS 14+ · Apple Silicon · **Compact** | `Rotorflight-Heli-Visualizer-1.8.0-compact-mac-arm64.zip` |
+| macOS Apple Silicon (M1, M2, M3, …) | `Rotorflight-Heli-Visualizer-1.8.0-mac-arm64.dmg` |
+| macOS Intel | `Rotorflight-Heli-Visualizer-1.8.0-mac-x64.dmg` |
 
 1. Den offiziellen Rotorflight Configurator installieren und vollständig schliessen.
-2. Unter Windows die Setup-Datei doppelklicken. Auf dem Mac das DMG öffnen und die App in «Programme» ziehen.
+2. Unter Windows die Setup-Datei doppelklicken. Auf dem Mac das Compact-ZIP entpacken oder das DMG öffnen und die App in «Programme» ziehen.
 3. Heli Visualizer öffnen. Rotorflight wird automatisch gesucht und der **TRON 7.0 ELITE** ist bereits ausgewählt.
 4. Bei Bedarf ein anderes Modell auswählen oder importieren; dann **Ausgewähltes Modell installieren** anklicken.
 5. **Rotorflight starten** anklicken.
@@ -51,7 +52,9 @@ Die Konvertierungsskripte, die [Texturaufbereitung](tools/prepare-elite-textures
 Keine zusätzlichen Programme, Browser, Terminalbefehle oder manuell exportierten Patch-Dateien erforderlich.
 
 **Windows:** Die Modellressourcen der offiziellen Installation werden direkt geändert. Nur bei fehlendem Schreibzugriff erscheint eine Berechtigungsabfrage.  
-**macOS:** Das Tool erstellt automatisch eine separate Rotorflight-App in deinem Benutzerordner «Applications» (z. B. `~/Applications/Rotorflight Configurator - Custom.app`). Die offizielle App bleibt unverändert. Weitere Patches erzeugen neue Kopien; ältere bleiben erhalten. «Original wiederherstellen» wechselt zurück zur offiziellen App.
+**Compact für Apple Silicon** benötigt rund 4,3 MB. Die App nutzt Swift und WebKit und enthält beide Modelle. Sie installiert direkt im beschreibbaren Rotorflight Configurator 2.3.0 mit unversiegelten Ressourcen. Bei geschützten Ressourcen bricht sie ab. Es entsteht keine Custom-App. Persönliche Modelle vor dem Wechsel aus Electron exportieren und in Compact importieren.
+
+**macOS (Electron DMG):** Bei beschreibbaren NW.js-Apps mit reiner Linker-Signatur und unversiegelten Ressourcen ersetzt die Desktop-App die Modelle direkt. Starte Rotorflight wie gewohnt. „Original wiederherstellen“ stellt die gesicherten Modelle zurück. Für andere Installationen erstellt das Tool eine separate Custom-App unter `~/Applications`.
 
 **Hinweis zur Beta:** Die Windows-Setup-Datei besitzt noch keine verifizierte Herausgebersignatur; die macOS-App und die modifizierte Rotorflight-Kopie sind lokal ad hoc signiert, aber nicht von Apple notarisiert. SmartScreen oder Gatekeeper können deswegen warnen oder den Start verhindern. Betriebssystem-Schutzfunktionen nicht deaktivieren.
 
@@ -75,7 +78,7 @@ Keine zusätzlichen Programme, Browser, Terminalbefehle oder manuell exportierte
 - CW und CCW wählen nur die zu ersetzende Datei aus. Unterschiedliche Rotorgeometrien separat patchen.
 - `bell_cw.gltf` und `bell_ccw.gltf` werden ersetzt, Original-`.bin`-/Texturdateien bleiben unberührt.
 - `rfmm-backup.json` speichert die Originaldateien mit SHA-256-Prüfsummen. Nicht löschen.
-- Windows: «Original wiederherstellen» wählen. macOS: «Original wiederherstellen» wählen, um wieder die unveränderte Original-App zu starten.
+- «Original wiederherstellen» setzt die direkt installierten Modelle zurück. Bei einer separaten Kopie wählt Electron die ursprüngliche App aus.
 - Nach einem Rotorflight-Update die neue offizielle Installation auswählen und das Modell erneut installieren.
 - Ausrichtung im Status-Tab prüfen, insbesondere Roll, Nick und Gier; die Rotorkreise dienen ausschliesslich der Visualisierung. Keine Board-Ausrichtung ändern, nur weil das Custom-Modell falsch ausgerichtet ist.
 

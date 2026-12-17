@@ -22,7 +22,13 @@ function Write-Atomic([string]$path,[byte[]]$bytes) {
     $tmp = $path + '.rfmm-' + [Guid]::NewGuid().ToString('N') + '.tmp'
     try {
         [IO.File]::WriteAllBytes($tmp,$bytes)
-        if ([IO.File]::Exists($path)) { [IO.File]::Replace($tmp,$path,$null) }
+        if ([IO.File]::Exists($path)) {
+            # Windows PowerShell 5.1 marshals a null string as an empty path;
+            # use a valid temporary backup destination for atomic replacement.
+            $previous = $tmp + '.previous'
+            [IO.File]::Replace($tmp,$path,$previous)
+            try { [IO.File]::Delete($previous) } catch { Write-Warning "Temporary replacement backup retained: $previous" }
+        }
         else { [IO.File]::Move($tmp,$path) }
     } finally { if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) } }
 }

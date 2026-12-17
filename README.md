@@ -10,13 +10,15 @@ This is an independent, unofficial visual customization tool. It does **not** ma
 
 ## Preview — from Jet Ranger to TRON 7.0 ELITE
 
-| Original Rotorflight model – Jet Ranger | Replacement – TRON 7.0 ELITE |
+| Original Rotorflight model – Jet Ranger | Replacement – TRON 7.0 ELITE original assembly (without canopy) |
 |:---:|:---:|
 | ![Original Rotorflight Jet Ranger, rendered from the original glTF](docs/preview/original.jpg) | ![TRON 7.0 ELITE 3D model rendered after patching the test installation](docs/preview/tron-7-0-elite.jpg) |
 
 Both images are actual 3D model renders using the same camera and lighting, not live GUI screenshots or product photographs. The left image uses the [original Rotorflight 2.3.0 model](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models); the right image uses the included TRON model **after a verified patch of an isolated copy of the original model resources**.
 
-**Select the TRON 7.0 ELITE directly in the visualizer's model catalogue.** The included [self-contained 3D glTF model](models/tron-7-0-elite.gltf) can be rotated, adjusted, exported and installed without internet access. It is an original, simplified visual approximation of the [TRON 7.0 ELITE Shock Blue / White / Orange](https://tronhelicopters.com/new-7-0-elite/), not official production CAD. The procedural Blender source is available in [tools/make-tron-elite.py](tools/make-tron-elite.py). Blender is only needed to regenerate the geometry, not to use the visualizer.
+**Select the TRON 7.0 ELITE original assembly directly in the model catalogue.** This [self-contained 3D glTF](models/tron-7-0-elite.gltf) is derived from the original TRON STL assembly supplied by the manufacturer co-owner. It is no longer a freely interpreted model. The display mesh retains 57,563 triangles from the 5,580,498-triangle input. A visibility check did not identify entire hidden sections. The original manufacturing STL is not distributed. The blue tail fin, orange boom and pale landing gear follow the [official ELITE reference](https://tronhelicopters.com/new-7-0-elite/).
+
+**Scope:** the supplied assembly contains the chassis, rotor head, tail assembly and landing gear, but no canopy or rotor blades. Those surfaces are not invented. A separate original canopy and blade export can be integrated later. The [conversion script](tools/convert-elite-stl.py) is included as a reference; Blender is not required by users.
 
 <details>
 <summary>Alternative included generic demonstration model</summary>
@@ -44,7 +46,7 @@ All processing is local. No account, upload, cloud service or driver is needed. 
 
 ## Download and quick start
 
-1. Download **Rotorflight-Heli-Visualizer-v1.3.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
+1. Download **Rotorflight-Heli-Visualizer-v1.4.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
 2. Extract the entire ZIP. Do not run files directly inside the archive.
 3. Close Rotorflight.
 4. Use the instructions for your operating system below.
@@ -77,7 +79,7 @@ If a `.command` shortcut is not marked executable after extraction, open Termina
 
 The **3D-Modellbibliothek** panel lets you search and select ready-to-use entries, including their saved scale, orientation, position, origin and CW/CCW target. Select a model, inspect the preview, then apply or export a patch as before.
 
-- **Mitgeliefert (included):** an offline catalogue compiled into the standalone HTML. The catalogue contains a selectable TRON 7.0 ELITE visual approximation and an original generic RC helicopter demo.
+- **Mitgeliefert (included):** an offline catalogue compiled into the standalone HTML. The catalogue contains the selectable TRON 7.0 ELITE original chassis assembly and an original generic RC helicopter demo.
 - **Meine Modelle (personal):** import a model, configure it and use **Aktuelles Modell mit Einstellungen speichern**. Models and their presets are stored locally in the browser (IndexedDB where available). If storage is unavailable, the library works for the current session.
 - **Backup/share:** export the personal library as a `.rflibrary` file; import it on another computer or a newer version. Existing ready-to-install `.rfmodel` files can also be imported without applying a second scale or transformation.
 - Nothing is uploaded; the local library does not publish your CAD data or models to GitHub.
@@ -132,7 +134,7 @@ After updating Rotorflight, use the new official build and reapply the saved pat
 - The patcher supports official desktop installations exposing both loose glTF model files. Signed executable archives, closed `app.nw` packages, the official online web configurator and Android packages are not patched.
 - On Windows, the [official portable ZIP](https://github.com/rotorflight/rotorflight-configurator/releases) is an alternative if the installer hides or locks loose files.
 - On macOS, the official DMG must expose the loose model files inside its app bundle. Local signature integrity is verified, but this is not equivalent to Apple notarization or a guarantee of launch on every macOS/NW.js build.
-- **v1.3.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
+- **v1.4.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
 
 ## Development
 

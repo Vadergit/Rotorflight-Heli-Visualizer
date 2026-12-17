@@ -18,8 +18,8 @@ function environment(indexedDB){
 (async()=>{
  let {ctx,el,run}=environment(idb);await new Promise(r=>setTimeout(r,0));assert(run('libraryState.ready'));assert(run('libraryState.persistent'));assert.equal(run('libraryState.catalog.length'),2);
  assert.equal(run("entries().filter(e=>matchesLibrary(e,'generic','all')).length"),1);
- await run("loadLibraryModel(libraryState.catalog.find(m=>m.id==='tron-7-0-elite'))");assert(run('state.custom.count')>2000);assert(run('state.custom.count')<18000);assert.equal(run('state.custom.doc.asset.generator'),'Rotorflight Heli Visualizer TRON 7.0 ELITE visual approximation');assert.equal(el('target').value,'both');assert.equal(el('pivot').value,'original');
- const tronPatched=JSON.parse(new TextDecoder().decode(run('newGLTF()')));assert.equal(tronPatched.asset.generator,'Rotorflight Heli Visualizer TRON 7.0 ELITE visual approximation');
+ await run("loadLibraryModel(libraryState.catalog.find(m=>m.id==='tron-7-0-elite'))");assert(run('state.custom.count')>10000);assert.equal(run('state.custom.triangles.length'),run('state.custom.count'));assert(run('state.custom.count')<60000);assert.equal(run('state.custom.doc.asset.generator'),'Rotorflight Heli Visualizer — original TRON 7.0 ELITE assembly');assert.equal(el('target').value,'both');assert.equal(el('pivot').value,'original');
+ const tronPatched=JSON.parse(new TextDecoder().decode(run('newGLTF()')));assert.equal(tronPatched.asset.generator,'Rotorflight Heli Visualizer — original TRON 7.0 ELITE assembly');
  await run("loadLibraryModel(libraryState.catalog.find(m=>m.id==='generic-demo'))");assert(run('state.custom.count')>100);assert.equal(el('pivot').value,'original');
  el('rx').value='15';el('ry').value='90';el('scale').value='1.25';el('tx').value='2';el('target').value='cw';
  await run("saveCurrentModel('My demo','My manufacturer')");assert.equal(run('libraryState.personal.length'),1);assert.equal(memory.size,1);

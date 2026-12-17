@@ -19,6 +19,8 @@ FILES = [
     "Windows-Patch-Assistant.ps1", "Start-macOS.command", "Mac-Patch-Assistant.command",
     "src/macos-assistant.js", "README.md", "README.de.md", "VERSION",
     "CHANGELOG.md", "docs/preview/original.jpg", "docs/preview/custom.jpg", "docs/preview/tron-7-0-elite.jpg",
+    "models/catalog.json", "models/tron-7-0-elite.gltf", "models/generic-demo.gltf",
+    "tools/convert-elite-stl.py",
 ]
 
 def model_catalog():

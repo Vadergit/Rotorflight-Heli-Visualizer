@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — Beta
+- Replaced the freely modelled TRON example with the supplied actual manufacturer assembly.
+- Optimised CAD tessellation for real-time display; original STL is not distributed.
+- The supplied kit assembly does not include a canopy or rotor blades. This is clearly identified in the catalogue and README.
+- Rendered the replacement from the actual patched model files.
+
 ## 1.3.0 — Beta
 - Added selectable, self-contained TRON 7.0 ELITE 3D visual approximation in Shock Blue / White / Orange.
 - Includes the procedural geometry source and rendered before/after comparison from an actual test patch.

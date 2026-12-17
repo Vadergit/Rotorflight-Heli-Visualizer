@@ -32,34 +32,30 @@ Die Konvertierungsskripte, die [Texturaufbereitung](tools/prepare-elite-textures
 
 </details>
 
-## Download
+## Download und Installation
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.6.0 (Beta).
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) öffnen und die passende Installationsdatei herunterladen (v1.7.0 Beta, sobald der automatische Build erfolgreich ist):
 
-## Windows
+| Betriebssystem | Datei |
+|---|---|
+| Windows 10 / 11, 64 Bit | `Rotorflight-Heli-Visualizer-1.7.0-win-x64-Setup.exe` |
+| macOS Apple Silicon (M1, M2, M3, …) | `Rotorflight-Heli-Visualizer-1.7.0-mac-arm64.dmg` |
+| macOS Intel | `Rotorflight-Heli-Visualizer-1.7.0-mac-x64.dmg` |
 
-1. Rotorflight schliessen. `Start-Windows.cmd` doppelklicken.
-2. Rotorflight-Installationsordner auswählen (oder direkt `resources/models`).
-3. In der Modellbibliothek **TRON 7.0 ELITE** wählen oder ein eigenes GLB-/glTF-/STL-/OBJ-Modell importieren. Bei glTF alle zugehörigen Dateien auswählen.
-4. Grösse, Ausrichtung und Position in der interaktiven Vorschau einstellen.
-5. CW, CCW oder beide Drehrichtungen wählen.
-6. **Modell in Rotorflight einsetzen** drücken und Rotorflight neu starten.
+1. Den offiziellen Rotorflight Configurator installieren und vollständig schliessen.
+2. Unter Windows die Setup-Datei doppelklicken. Auf dem Mac das DMG öffnen und die App in «Programme» ziehen.
+3. Heli Visualizer öffnen. Rotorflight wird automatisch gesucht und der **TRON 7.0 ELITE** ist bereits ausgewählt.
+4. Bei Bedarf ein anderes Modell auswählen oder importieren; dann **Ausgewähltes Modell installieren** anklicken.
+5. **Rotorflight starten** anklicken.
 
-Wenn die Installation unter «Programme» geschützt ist: **Patch-Datei exportieren**, anschliessend `Windows-Patch-Assistant.cmd` öffnen, Installation und Patch-Datei wählen. Falls der Schreibzugriff verweigert wird, den Assistenten als Administrator starten.
+Keine zusätzlichen Programme, Browser, Terminalbefehle oder manuell exportierten Patch-Dateien erforderlich.
 
-## macOS (Apple Silicon und Intel)
+**Windows:** Die Modellressourcen der offiziellen Installation werden direkt geändert. Nur bei fehlendem Schreibzugriff erscheint eine Berechtigungsabfrage.  
+**macOS:** Das Tool erstellt automatisch eine separate Rotorflight-App in deinem Benutzerordner «Applications» (z. B. `~/Applications/Rotorflight Configurator - Custom.app`). Die offizielle App bleibt unverändert. Weitere Patches erzeugen neue Kopien; ältere bleiben erhalten. «Original wiederherstellen» wechselt zurück zur offiziellen App.
 
-1. `Start-macOS.command` oder die HTML-Datei in Chrome/Edge öffnen.
-2. Optional den Modellordner der offiziellen App als Referenz wählen. Im Finder findest du ihn über «Paketinhalt zeigen» → `Contents/Resources/app.nw/resources/models`. Falls der Browser dort keinen Ordner wählen lässt, diesen Schritt überspringen.
-3. **TRON 7.0 ELITE** in der Modellbibliothek wählen oder eigenes Modell importieren, Grösse und Ausrichtung einstellen und **Patch-Datei exportieren**.
-4. `Mac-Patch-Assistant.command` ausführen, «Modell installieren» wählen.
-5. Die Patch-Datei und deine originale Rotorflight-App auswählen.
-6. Einen beschreibbaren Zielordner wählen, z. B. den Schreibtisch. Der Assistent kopiert den **offiziellen Rotorflight-Build**, tauscht nur die ausgewählten glTF-Modelldaten in der Kopie und signiert diese lokal neu. Die Original-App bleibt unverändert.
-7. Die neue Custom-App testen.
+**Hinweis zur Beta:** Die Windows-Setup-Datei besitzt noch keine verifizierte Herausgebersignatur; die macOS-App und die modifizierte Rotorflight-Kopie sind lokal ad hoc signiert, aber nicht von Apple notarisiert. SmartScreen oder Gatekeeper können deswegen warnen oder den Start verhindern. Betriebssystem-Schutzfunktionen nicht deaktivieren.
 
-Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal im entpackten Ordner `bash Start-macOS.command` bzw. `bash Mac-Patch-Assistant.command` ausführen.
-
-**Wichtig zur App-Signatur:** Eine Änderung am Inhalt einer macOS-App macht die Herstellersignatur ungültig. Die Custom-Kopie erhält eine lokale Ad-hoc-Signatur; die Hersteller-Notarisierung gilt dafür nicht mehr. Der Assistent deaktiviert keine macOS-Sicherheitsfunktionen. Sollte deine Sicherheitsrichtlinie oder die NW.js-Laufzeit den Start blockieren, die offizielle Original-App weiterverwenden und die Fehlermeldung melden.
+Über «Erweiterte Optionen anzeigen» sind Modell-Ausrichtung, Skalierung, CW/CCW, Bibliotheksverwaltung, Log und Exporte erreichbar. Die alte Browser-/Assistenten-Version bleibt in [v1.6.0](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases/tag/v1.6.0) verfügbar.
 
 ## 3D-Modellbibliothek
 
@@ -67,7 +63,7 @@ Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal
 - **Meine Modelle:** Eigene CAD-Modelle importieren, ausrichten und mit den Einstellungen speichern. Beim nächsten Laden sind Skalierung, Drehpunkt, Position, Ausrichtung und CW/CCW wieder eingestellt.
 - Die Bibliothek lässt sich nach Name oder Hersteller durchsuchen und als `.rflibrary` exportieren, auf einem anderen Computer importieren oder weitergeben.
 - Bestehende `.rfmodel`-Patch-Dateien können ebenfalls importiert werden.
-- Browser-Speicher wird verwendet, falls verfügbar. Bei einem Browser-/Versionswechsel ist der Bibliotheksexport als Backup wichtig.
+- Die Modelle werden lokal in der Desktop-App gespeichert. Bei einem Versionswechsel ist der Bibliotheksexport als Backup wichtig.
 - Die öffentliche Bibliothek liegt im Repository unter `models/catalog.json` und `models/`. Neue freigegebene Modelle hinzufügen, `python3 build.py` ausführen und veröffentlichen. Der Katalog wird offline in die HTML-Datei eingebettet.
 - Keine Hersteller-Modelle ohne geklärte Nutzungsrechte veröffentlichen.
 
@@ -79,8 +75,8 @@ Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal
 - CW und CCW wählen nur die zu ersetzende Datei aus. Unterschiedliche Rotorgeometrien separat patchen.
 - `bell_cw.gltf` und `bell_ccw.gltf` werden ersetzt, Original-`.bin`-/Texturdateien bleiben unberührt.
 - `rfmm-backup.json` speichert die Originaldateien mit SHA-256-Prüfsummen. Nicht löschen.
-- Windows: «Original wiederherstellen» wählen. macOS: originale App öffnen oder mit «Original kopieren» aus einer Custom-App eine Restored-Kopie erzeugen.
-- Nach einem Rotorflight-Update die gespeicherte Patch-Datei auf den neuen offiziellen Build anwenden.
+- Windows: «Original wiederherstellen» wählen. macOS: «Original wiederherstellen» wählen, um wieder die unveränderte Original-App zu starten.
+- Nach einem Rotorflight-Update die neue offizielle Installation auswählen und das Modell erneut installieren.
 - Ausrichtung im Status-Tab prüfen, insbesondere Roll, Nick und Gier; die Rotorkreise dienen ausschliesslich der Visualisierung. Keine Board-Ausrichtung ändern, nur weil das Custom-Modell falsch ausgerichtet ist.
 
 ## Teststand

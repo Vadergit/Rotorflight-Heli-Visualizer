@@ -1,4 +1,6 @@
-﻿param([switch]$NoGui)
+﻿param([switch]$NoGui,
+    [ValidateSet('Detect','Locate','Apply','Restore','ElevateApply','ElevateRestore')][string]$Action,
+    [string]$ModelDir,[string]$PatchFile)
 # Local patch helper for Windows PowerShell 5.1+. No network access.
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
@@ -163,6 +165,24 @@ function Restore-Original([string]$dir) {
     return $todo.Count
 }
 
+if ($Action) {
+    [Console]::OutputEncoding = $utf8
+    try {
+        if ($Action -eq 'Detect') { $p=Detect-Install; if ($p) { Write-Output $p }; exit 0 }
+        if ($Action -eq 'Locate') { $p=Get-Models $ModelDir; if ($p) { Write-Output $p }; exit 0 }
+        # Exact model directory only; never pass arbitrary commands or filenames.
+        if (-not $ModelDir -or -not (Test-Path -LiteralPath (Join-Path $ModelDir $names[0]) -PathType Leaf) -or -not (Test-Path -LiteralPath (Join-Path $ModelDir $names[1]) -PathType Leaf)) { throw 'Rotorflight-Modellordner nicht erkannt.' }
+        if ($Action -like 'Elevate*') {
+            $childAction=$Action.Substring(7)
+            $argsList=@('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',('"' + $PSCommandPath + '"'),'-Action',$childAction,'-ModelDir',('"' + $ModelDir.TrimEnd('\') + '"'))
+            if ($childAction -eq 'Apply') { $argsList+=@('-PatchFile',('"' + $PatchFile + '"')) }
+            $child=Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $argsList -Verb RunAs -WindowStyle Hidden -PassThru -Wait
+            if ($child.ExitCode -ne 0) { throw 'Administrator-Patch fehlgeschlagen oder abgebrochen. Original-Backup bleibt erhalten.' }
+        } elseif ($Action -eq 'Apply') { Install-Patch $ModelDir (Read-Patch $PatchFile) }
+        elseif ($Action -eq 'Restore') { [void](Restore-Original $ModelDir) }
+        exit 0
+    } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }
+}
 if ($NoGui) { return }
 $form=New-Object System.Windows.Forms.Form
 $form.Text='Rotorflight Heli Visualizer – Windows-Patch-Assistent'

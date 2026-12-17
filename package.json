@@ -1,0 +1,67 @@
+{
+  "name": "rotorflight-heli-visualizer",
+  "version": "1.7.0",
+  "productName": "Rotorflight Heli Visualizer",
+  "description": "Customize the helicopter model in the official Rotorflight Configurator",
+  "author": "Vadergit",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "prepare:desktop": "node desktop/prepare.cjs",
+    "start": "npm run prepare:desktop && electron .",
+    "test": "node tests/desktop.test.cjs",
+    "build:win": "npm run prepare:desktop && electron-builder --win nsis --x64 --publish never",
+    "build:mac": "npm run prepare:desktop && electron-builder --mac dmg --x64 --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.13.1",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "ch.vadergit.rotorflight-heli-visualizer",
+    "directories": {
+      "output": "dist/desktop"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/core.cjs",
+      "desktop/preload.cjs",
+      "desktop/ui.js",
+      "desktop/index.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "Windows-Patch-Assistant.ps1",
+        "to": "helpers/Windows-Patch-Assistant.ps1"
+      },
+      {
+        "from": "src/macos-assistant.js",
+        "to": "helpers/macos-assistant.js"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "artifactName": "Rotorflight-Heli-Visualizer-${version}-win-${arch}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Rotorflight-Heli-Visualizer-${version}-win-${arch}-Setup.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "Rotorflight-Heli-Visualizer-${version}-mac-${arch}.${ext}"
+    },
+    "dmg": {
+      "sign": false
+    },
+    "afterPack": "desktop/after-pack.cjs"
+  }
+}

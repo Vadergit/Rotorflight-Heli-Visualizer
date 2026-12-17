@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 — Desktop Beta
+
+- Standalone Windows NSIS installer and macOS DMG for Apple Silicon and Intel.
+- Native installation discovery, one-click model installation and restore, plus Rotorflight launch.
+- TRON 7.0 ELITE preselected; advanced model tools still available.
+- Native helper processes run behind the desktop interface. No external runtimes are required by users.
+- macOS creates a separately ad-hoc-signed copy; Windows requests administrator approval only if needed.
+
 ## 1.6.0 — Beta
 - Added transparent main and tail rotor sweep disks on the original TRON rotor axes, with an open centre to retain visible blade grips.
 - Approximate display diameters: 1,620 mm main and 300 mm tail, based on blade sizes and CAD mounting positions. These are visual-only swept surfaces.

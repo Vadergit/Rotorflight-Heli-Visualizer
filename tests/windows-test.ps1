@@ -26,5 +26,12 @@ try {
     Install-Patch $dir $patch
     Restore-Original $dir | Out-Null
     if (([IO.File]::ReadAllText($file)|ConvertFrom-Json).asset.generator -ne 'Externally updated') {throw 'Updated original not preserved'}
+    $helper=Join-Path $repo 'Windows-Patch-Assistant.ps1'
+    $located=& powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $helper -Action Locate -ModelDir $temp
+    if ($LASTEXITCODE -ne 0 -or $located -ne $dir) {throw 'Desktop CLI locate failed'}
+    & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $helper -Action Apply -ModelDir $dir -PatchFile (Join-Path $temp 'custom.rfmodel')
+    if ($LASTEXITCODE -ne 0 -or (Get-Hash (Read-Bytes (Join-Path $dir 'bell_ccw.gltf'))) -ne $patch.sha) {throw 'Desktop CLI patch failed'}
+    & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $helper -Action Restore -ModelDir $dir
+    if ($LASTEXITCODE -ne 0) {throw 'Desktop CLI restore failed'}
     Write-Host 'PASS: Windows native assistant patch, restore, repeat patch, update detection'
 } finally { if(Test-Path $temp){Remove-Item -LiteralPath $temp -Recurse -Force} }

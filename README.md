@@ -38,60 +38,45 @@ The geometry conversion, [texture preparation](tools/prepare-elite-textures.py) 
 
 </details>
 
-## Features
-
-| Feature | Windows | macOS |
-|---|:---:|:---:|
-| Local browser-based 3D preview, rotate / zoom | ✓ | ✓ |
-| Ready-to-use catalogue and personal model library | ✓ | ✓ |
-| GLB, glTF 2.0, STL, OBJ import | ✓ | ✓ |
-| Scale, rotation, origin and offset | ✓ | ✓ |
-| CW / CCW model selection | ✓ | ✓ |
-| Patch the official Desktop build | ✓ | ✓ (separate app copy) |
-| Native OS patch assistant | ✓ PowerShell | ✓ built-in macOS scripting |
-| SHA-256 validation and original backup | ✓ | ✓ |
-| Original model restoration | ✓ | ✓ (new restored copy) |
-| Extra Python, Node or Blender installation required | No | No |
-
-All processing is local. No account, upload, cloud service or driver is needed. The official Rotorflight Configurator is required separately.
-
 ## Download and quick start
 
-1. Download **Rotorflight-Heli-Visualizer-v1.6.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
-2. Extract the entire ZIP. Do not run files directly inside the archive.
-3. Close Rotorflight.
-4. Use the instructions for your operating system below.
+Download the **desktop app** from [GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). Choose the installer for your computer:
 
-### Windows 10 / 11
+| Platform | Installer (v1.7.0 Beta) |
+|---|---|
+| Windows 10 / 11 (64-bit) | `Rotorflight-Heli-Visualizer-1.7.0-win-x64-Setup.exe` |
+| macOS Apple Silicon (M1/M2/M3/M4 etc.) | `Rotorflight-Heli-Visualizer-1.7.0-mac-arm64.dmg` |
+| macOS Intel | `Rotorflight-Heli-Visualizer-1.7.0-mac-x64.dmg` |
 
-1. Run `Start-Windows.cmd` or open **Rotorflight-Heli-Visualizer.html** in Chrome or Edge.
-2. Select the official Rotorflight installation folder or its `resources/models` folder. The tool recognizes the original reference model. You can also load the model and export offline without choosing an installation.
-3. Select **TRON 7.0 ELITE** in the included model catalogue, or import your own GLB/glTF (including its related files). STL and OBJ are also supported for static CAD geometry.
-4. Adjust scale, orientation and position and choose CW, CCW or both.
-5. Click **Modell in Rotorflight einsetzen** (*Apply model to Rotorflight*). The selected original model files are backed up and replaced directly.
-6. Restart Rotorflight and check the display.
+The release appears once all platform builds and tests have passed. No browser, command line, Python, Node.js, Blender or separate patch files are required.
 
-**Protected installation directory (Program Files):** If the browser cannot write to the folder, click **Patch-Datei exportieren** (*Export patch file*) and run `Windows-Patch-Assistant.cmd`. The native assistant detects common Rotorflight installation paths and lets you select the exported `.rfmodel` file. Use *Run as administrator* only if access is denied. The script does not change the system-wide PowerShell execution policy.
+1. Install the official Rotorflight Configurator separately, then close it completely.
+2. Install Heli Visualizer: double-click the Windows setup, or open the macOS DMG and drag the app to Applications.
+3. Open Heli Visualizer. It searches for Rotorflight automatically and preselects the **TRON 7.0 ELITE**. If several installations exist or none are found, choose the installation with the file picker.
+4. Select another model if desired, then click **Ausgewähltes Modell installieren** (Install selected model).
+5. Click **Rotorflight starten** (Launch Rotorflight) to open the customized configurator.
 
-### macOS (Intel and Apple Silicon)
+**Windows:** the two loose model files in the installed official build are replaced. Windows may request administrator approval for a protected installation directory.  
+**macOS:** an independent, modified copy is created in your user Applications folder (e.g. `~/Applications/Rotorflight Configurator - Custom.app`). The official app is never modified. Each new installation creates a new copy; older copies are retained. The original can be selected again with **Original wiederherstellen**.
 
-1. Open the visualizer using `Start-macOS.command`, or open the standalone HTML file in Chrome or Edge. Other browsers may support import and export, but the directory access API is browser-dependent.
-2. Optionally select the original model directory inside the Rotorflight app package (`Contents/Resources/app.nw/resources/models`) to use its size as a reference. If the picker cannot enter the bundle, omit this step.
-3. Select **TRON 7.0 ELITE** from the catalogue or import and adjust your own model, choose CW / CCW, and click **Patch-Datei exportieren**.
-4. Run `Mac-Patch-Assistant.command`. Choose *Modell installieren*, select the exported `.rfmodel` and your official Rotorflight `.app`.
-5. Choose a writable destination folder (e.g. Desktop or your own Applications folder). The assistant creates a distinctly named **Custom.app** using the original official executable and assets, modifies only the selected visual model resources, and locally re-signs the staged copy. The destination must not exist already.
-6. Start the new Custom app and test its orientation.
+> Beta installer signing: the Windows installer does not yet have a verified publisher signature, and the macOS desktop app and modified Rotorflight copy are locally ad-hoc signed, not Developer ID signed/notarized. SmartScreen or Gatekeeper may warn or prevent launch. Do not disable operating-system protections. Official publisher signing/notarization is planned before a public stable release.
 
-**Why an app copy?** Changing resources inside a signed macOS app invalidates its vendor signature. The assistant keeps the official app intact, uses the system `codesign` tool to ad-hoc sign the new local copy, preserves original entitlements and flags, and verifies its signature with nested code checks. It does *not* change Gatekeeper, SIP or quarantine, and it does not require `sudo`. The copy is no longer vendor-signed/notarized; local security policy or runtime library validation may still prevent execution. If your Mac refuses it, keep using the original and report the exact diagnostic. Do not disable system security to run the copy.
+Use **Erweiterte Optionen anzeigen** for model alignment, individual CW/CCW selection, personal library management, diagnostics and glTF / patch export. The legacy browser/assistant workflow remains available in the [v1.6.0 release](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases/tag/v1.6.0).
 
-If a `.command` shortcut is not marked executable after extraction, open Terminal in the extracted folder and run `bash Start-macOS.command` or `bash Mac-Patch-Assistant.command`. These launchers use only standard macOS tools.
+## Features
+
+- Automatic Rotorflight installation discovery and integrated native patch/restore.
+- Included offline TRON model and personal model library.
+- Live 3D geometry preview, GLB/glTF/STL/OBJ import, transform and CW/CCW target control.
+- Original-file SHA-256 verification and backup; no flight settings or firmware changes.
+- Runs locally, with no account, internet service or driver required.
 
 ## 3D model library
 
 The **3D-Modellbibliothek** panel lets you search and select ready-to-use entries, including their saved scale, orientation, position, origin and CW/CCW target. Select a model, inspect the preview, then apply or export a patch as before.
 
 - **Mitgeliefert (included):** an offline catalogue compiled into the standalone HTML. The catalogue contains the selectable TRON 7.0 ELITE original assembly with original canopy and an original generic RC helicopter demo.
-- **Meine Modelle (personal):** import a model, configure it and use **Aktuelles Modell mit Einstellungen speichern**. Models and their presets are stored locally in the browser (IndexedDB where available). If storage is unavailable, the library works for the current session.
+- **Meine Modelle (personal):** import a model, configure it and use **Aktuelles Modell mit Einstellungen speichern**. Models and their presets are stored locally in the desktop app (IndexedDB). If storage is unavailable, the library works for the current session.
 - **Backup/share:** export the personal library as a `.rflibrary` file; import it on another computer or a newer version. Existing ready-to-install `.rfmodel` files can also be imported without applying a second scale or transformation.
 - Nothing is uploaded; the local library does not publish your CAD data or models to GitHub.
 
@@ -131,9 +116,9 @@ No aircraft configuration, firmware, compiled JavaScript, or Rotorflight source 
 
 ## Restore and update
 
-**Windows:** select the same directory and choose **Original wiederherstellen** (*Restore original*) in the visualizer or native assistant.
+**Windows:** select the same directory and choose **Original wiederherstellen** (*Restore original*) in the desktop app.
 
-**macOS:** keep the original official app and use it whenever you wish. To restore the model in a customized bundle, run the Mac assistant, choose *Original kopieren*, select the customized app and create a new Restored app.
+**macOS:** keep the original official app and use it whenever you wish. Choose **Original wiederherstellen** to switch the launch button back to the untouched original. Existing custom copies are retained.
 
 Backups verify byte-for-byte original contents and the last installed patch. If Rotorflight or another tool has changed a patched file, restoration refuses to overwrite it. Applying a new patch records the updated file as the new original while retaining backup history. Keep `rfmm-backup.json`, original textures/buffers and your exported patch.
 
@@ -145,7 +130,7 @@ After updating Rotorflight, use the new official build and reapply the saved pat
 - The patcher supports official desktop installations exposing both loose glTF model files. Signed executable archives, closed `app.nw` packages, the official online web configurator and Android packages are not patched.
 - On Windows, the [official portable ZIP](https://github.com/rotorflight/rotorflight-configurator/releases) is an alternative if the installer hides or locks loose files.
 - On macOS, the official DMG must expose the loose model files inside its app bundle. Local signature integrity is verified, but this is not equivalent to Apple notarization or a guarantee of launch on every macOS/NW.js build.
-- **v1.6.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
+- **v1.7.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
 
 ## Development
 
@@ -166,8 +151,8 @@ bash tests/macos-test.sh
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/windows-test.ps1
 ```
 
-GitHub Actions runs the core and platform-specific tests before building a versioned ZIP. A new version on main is published as a prerelease after successful checks. The GitHub release is intended for testing, not a claim of official Rotorflight endorsement.
+The desktop wrapper is in `desktop/`. Developers can use `npm install`, `npm start`, `npm test`, and `npm run build:win` / `npm run build:mac` on the respective platforms. GitHub Actions runs the core and platform-specific tests before building the Windows NSIS installer and both macOS disk images. A new version on main is published as a prerelease after successful checks. The GitHub release is intended for testing, not a claim of official Rotorflight endorsement.
 
 ## Credits
 
-Rotorflight is the open-source flight-control project at [rotorflight/rotorflight-configurator](https://github.com/rotorflight/rotorflight-configurator). This external tool is independent of that project. No original Rotorflight meshes, textures, binaries or manufacturer-specific models are included.
+Rotorflight is the open-source flight-control project at [rotorflight/rotorflight-configurator](https://github.com/rotorflight/rotorflight-configurator). This external tool is independent of that project. No original Rotorflight meshes, textures or binaries are distributed with this tool. The included TRON display model is supplied with the TRON co-owner’s permission.

@@ -4,3 +4,4 @@ dist/
 rfmm-backup.json
 __pycache__/
 node_modules/
+desktop/index.html

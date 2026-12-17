@@ -1,0 +1,6 @@
+dist/
+.DS_Store
+*.rfmodel
+rfmm-backup.json
+__pycache__/
+node_modules/

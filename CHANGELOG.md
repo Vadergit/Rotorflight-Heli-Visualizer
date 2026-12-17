@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.1.0 — Beta
+- Renamed the project to Rotorflight Heli Visualizer.
+- Added macOS native JXA/AppleScript assistant for Intel and Apple Silicon, using only built-in tools.
+- Mac patching creates a separate locally ad-hoc signed copy of the official Rotorflight app; no modification of the original and no security-policy changes.
+- Default reference scale based on inspected RF2.3 model (179.1 units).
+- Clear English and German README, standalone HTML generator, platform launchers and CI tests.
+- Retains direct Windows patching, protected-directory assistant, verification, updates and backup/restore.
+
+## 1.0.0 — Initial beta (previous Model Manager prototype)
+- GLB/glTF/STL/OBJ import, static 3D preview, transformations, CW/CCW, self-contained patch export and direct resource replacement.

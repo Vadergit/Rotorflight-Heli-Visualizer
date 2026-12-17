@@ -1,0 +1,73 @@
+name: Test and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 build.py --check
+      - run: node --check src/visualizer.js
+      - run: node --check src/macos-assistant.js
+      - run: node tests/visualizer.test.cjs
+      - run: |
+          for file in *.command tests/macos-test.sh; do bash -n "$file"; done
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test native Windows patch and rollback protection
+        shell: powershell
+        run: ./tests/windows-test.ps1
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash tests/macos-test.sh
+  package:
+    needs: [core, windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 build.py --check --zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rotorflight-Heli-Visualizer
+          path: dist/*.zip
+      - name: Publish beta prerelease
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION="$(cat VERSION)"
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Bump VERSION for a new release."
+          else
+            gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "Rotorflight Heli Visualizer $TAG (Beta)" --prerelease --notes "Beta: official Rotorflight desktop model customization on Windows and macOS. Automated core and native platform fixtures passed; actual Rotorflight launch and device tests are not yet validated. See README for setup and code-signing limitations."
+          fi

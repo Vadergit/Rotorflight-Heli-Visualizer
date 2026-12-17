@@ -5,7 +5,7 @@
       "id": "tron-7-0-elite",
       "name": "TRON 7.0 ELITE – Shock Blue / White / Orange (Original-CAD)",
       "manufacturer": "TRON Helicopters",
-      "description": "Originalgeometrie der TRON-7.0-ELITE-Baugruppe und Haube aus den bereitgestellten STL-Dateien, für die Anzeige vereinfacht. Originalgrafik der Hersteller-Seitenansicht als eingebettete 3D-Textur. Rotorblätter nicht enthalten.",
+      "description": "Originalgeometrie der TRON-7.0-ELITE-Baugruppe und Haube aus den bereitgestellten STL-Dateien, für die Anzeige vereinfacht. Eingebettete Originalgrafik und halbtransparente Haupt-/Heckrotorkreise als optische Rotorflächen.",
       "author": "TRON Helicopters / Rotorflight Heli Visualizer",
       "license": "Vom TRON-Mitinhaber bereitgestellte Geometrie und Hersteller-Referenzgrafik; vereinfachtes Anzeigemodell",
       "file": "tron-7-0-elite.gltf",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 — Beta
+- Added transparent main and tail rotor sweep disks on the original TRON rotor axes, with an open centre to retain visible blade grips.
+- Approximate display diameters: 1,620 mm main and 300 mm tail, based on blade sizes and CAD mounting positions. These are visual-only swept surfaces.
+- The model preview now respects glTF material opacity. Both disks are preserved in the CW/CCW patch.
+- Updated the before/after and side renders using the actual patched file.
+
 ## 1.5.0 — Beta
 - Integrated the supplied original TRON 7.0 ELITE canopy geometry, aligned using the actual mounting positions.
 - The manufacturer side-view artwork is projected onto the 3D canopy and tail boom, including branding. The opposite and top graphics are derived from that reference.

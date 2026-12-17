@@ -10,11 +10,11 @@ Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** a
 
 Beide Ansichten wurden aus echten 3D-Modelldaten mit identischer Kameraperspektive und Beleuchtung gerendert, nicht aus Produktfotos. Links aus dem [originalen Rotorflight-2.3.0-Modell](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models), rechts aus der nachweislich gepatchten glTF-Datei einer isolierten Testkopie. Es sind keine Live-Screenshots aus dem Rotorflight-GUI.
 
-**Der TRON 7.0 ELITE ist direkt in der Modellbibliothek auswählbar.** Das [enthaltene glTF-3D-Modell](models/tron-7-0-elite.gltf) stammt aus der originalen Baugruppen-STL **und der originalen Hauben-STL** des TRON-Mitinhabers. Die Haube wurde an den tatsächlichen Befestigungspunkten ausgerichtet. Für die Darstellung wurde die Tessellierung von 5’660’632 auf 73’563 Dreiecke reduziert. Die Produktions-STLs werden nicht veröffentlicht.
+**Der TRON 7.0 ELITE ist direkt in der Modellbibliothek auswählbar.** Das [enthaltene glTF-3D-Modell](models/tron-7-0-elite.gltf) stammt aus der originalen Baugruppen-STL **und der originalen Hauben-STL** des TRON-Mitinhabers. Die Haube wurde an den tatsächlichen Befestigungspunkten ausgerichtet. Für die Darstellung wurde die Tessellierung von 5’660’632 auf 73’563 Dreiecke reduziert. Die beiden transparenten Rotorkreise ergänzen 448 Dreiecke. Die Produktions-STLs werden nicht veröffentlicht.
 
-Die [offizielle TRON-Seitenansicht](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg) wurde als echte Oberflächentextur auf Haube und Heckrohr projiziert, einschliesslich Originalschriftzügen. Es ist ein drehbares 3D-Modell und kein 2D-Produktbild. Die gegenüberliegende Seite und Oberseite sind aus der verfügbaren Seitenreferenz abgeleitet; originales UV-Artwork dafür liegt nicht vor. Die bereitgestellte Baugruppe enthält keine Rotorblätter.
+Die [offizielle TRON-Seitenansicht](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg) wurde als echte Oberflächentextur auf Haube und Heckrohr projiziert, einschliesslich Originalschriftzügen. Es ist ein drehbares 3D-Modell und kein 2D-Produktbild. Die gegenüberliegende Seite und Oberseite sind aus der verfügbaren Seitenreferenz abgeleitet; originales UV-Artwork dafür liegt nicht vor. Die bereitgestellte Baugruppe enthält keine einzelnen Rotorblätter. Haupt- und Heckrotor erhalten transparente Rotorkreise auf ihren CAD-Achsen (Darstellungsdurchmesser ca. 1’620 mm und 300 mm, abgeleitet aus Blattlängen und Griffabständen). Es handelt sich ausschliesslich um optische Rotorflächen.
 
-Die Konvertierungsskripte und die [Texturaufbereitung](tools/prepare-elite-textures.py) sind im Repository enthalten. Zur Nutzung des Visualizers ist Blender nicht erforderlich.
+Die Konvertierungsskripte, die [Texturaufbereitung](tools/prepare-elite-textures.py) und die [Rotorkreis-Erzeugung](tools/add-rotor-discs.py) sind im Repository enthalten. Zur Nutzung des Visualizers ist Blender nicht erforderlich.
 
 <details>
 <summary>Beide Seiten des tatsächlich texturierten 3D-Modells</summary>
@@ -34,7 +34,7 @@ Die Konvertierungsskripte und die [Texturaufbereitung](tools/prepare-elite-textu
 
 ## Download
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.5.0 (Beta).
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.6.0 (Beta).
 
 ## Windows
 
@@ -81,7 +81,7 @@ Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal
 - `rfmm-backup.json` speichert die Originaldateien mit SHA-256-Prüfsummen. Nicht löschen.
 - Windows: «Original wiederherstellen» wählen. macOS: originale App öffnen oder mit «Original kopieren» aus einer Custom-App eine Restored-Kopie erzeugen.
 - Nach einem Rotorflight-Update die gespeicherte Patch-Datei auf den neuen offiziellen Build anwenden.
-- Ausrichtung im Status-Tab prüfen, insbesondere Roll, Nick und Gier; ohne Rotorblätter. Keine Board-Ausrichtung ändern, nur weil das Custom-Modell falsch ausgerichtet ist.
+- Ausrichtung im Status-Tab prüfen, insbesondere Roll, Nick und Gier; die Rotorkreise dienen ausschliesslich der Visualisierung. Keine Board-Ausrichtung ändern, nur weil das Custom-Modell falsch ausgerichtet ist.
 
 ## Teststand
 

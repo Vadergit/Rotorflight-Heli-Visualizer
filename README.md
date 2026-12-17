@@ -16,11 +16,11 @@ This is an independent, unofficial visual customization tool. It does **not** ma
 
 Both images are actual 3D model renders using the same camera and lighting, not live GUI screenshots or product photographs. The left image uses the [original Rotorflight 2.3.0 model](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models); the right image uses the included TRON model **after a verified patch of an isolated copy of the original model resources**.
 
-**Select the TRON 7.0 ELITE directly in the model catalogue.** The [self-contained 3D glTF](models/tron-7-0-elite.gltf) is derived from the original chassis **and original canopy STL** supplied by the TRON co-owner. The canopy is aligned with the original mounting positions. The display mesh contains 73,563 triangles instead of the original 5,660,632 triangles; the production STLs are not distributed.
+**Select the TRON 7.0 ELITE directly in the model catalogue.** The [self-contained 3D glTF](models/tron-7-0-elite.gltf) is derived from the original chassis **and original canopy STL** supplied by the TRON co-owner. The canopy is aligned with the original mounting positions. The chassis and canopy display mesh contains 73,563 triangles instead of the original 5,660,632; a further 448 triangles form the transparent rotor sweeps. The production STLs are not distributed.
 
-The actual [official side artwork](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg) is projected onto the 3D canopy and boom, including the TRON logos. This is an embedded surface texture on authentic 3D geometry, not a flat image replacement. The opposite-side and upper graphics are derived from the available side reference rather than an original UV artwork file. The supplied kit geometry does not include rotor blades.
+The actual [official side artwork](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg) is projected onto the 3D canopy and boom, including the TRON logos. This is an embedded surface texture on authentic 3D geometry, not a flat image replacement. The opposite-side and upper graphics are derived from the available side reference rather than an original UV artwork file. The supplied kit geometry does not include individual rotor blades. The visualizer adds transparent main and tail rotor sweep disks on the CAD axes (approximate display diameters 1,620 mm and 300 mm, based on the supported blade lengths and grip spacing). These are static visual surfaces, not flight-controller settings.
 
-The geometry conversion and [texture preparation](tools/prepare-elite-textures.py) scripts are provided for maintainers. Blender is not required to use the visualizer.
+The geometry conversion, [texture preparation](tools/prepare-elite-textures.py) and [rotor sweep generation](tools/add-rotor-discs.py) scripts are provided for maintainers. Blender is not required to use the visualizer.
 
 <details>
 <summary>Both sides of the actual textured 3D model</summary>
@@ -57,7 +57,7 @@ All processing is local. No account, upload, cloud service or driver is needed. 
 
 ## Download and quick start
 
-1. Download **Rotorflight-Heli-Visualizer-v1.5.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
+1. Download **Rotorflight-Heli-Visualizer-v1.6.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
 2. Extract the entire ZIP. Do not run files directly inside the archive.
 3. Close Rotorflight.
 4. Use the instructions for your operating system below.
@@ -145,7 +145,7 @@ After updating Rotorflight, use the new official build and reapply the saved pat
 - The patcher supports official desktop installations exposing both loose glTF model files. Signed executable archives, closed `app.nw` packages, the official online web configurator and Android packages are not patched.
 - On Windows, the [official portable ZIP](https://github.com/rotorflight/rotorflight-configurator/releases) is an alternative if the installer hides or locks loose files.
 - On macOS, the official DMG must expose the loose model files inside its app bundle. Local signature integrity is verified, but this is not equivalent to Apple notarization or a guarantee of launch on every macOS/NW.js build.
-- **v1.5.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
+- **v1.6.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
 
 ## Development
 

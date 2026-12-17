@@ -2,13 +2,24 @@
 
 Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** aus. Du verwendest weiterhin die normale Rotorflight-Installation. Kein eigener Build, keine Änderung der Flugcontroller-Einstellungen oder der Firmware.
 
-## Vorher und nachher
+## Vorschau – vom Jet Ranger zum TRON 7.0 ELITE
+
+| Original – Jet Ranger | Zielvorstellung – TRON 7.0 ELITE |
+|:---:|:---:|
+| ![Originales Jet-Ranger-Modell von Rotorflight](docs/preview/original.jpg) | [![Offizielles Produktbild TRON 7.0 ELITE Shock Blue/White/Orange](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg)](https://tronhelicopters.com/new-7-0-elite/) |
+
+Das rechte Bild zeigt den [TRON 7.0 ELITE](https://tronhelicopters.com/new-7-0-elite/) als gewünschtes Custom-Modell. Es handelt sich um das offizielle Produktbild, nicht um einen Screenshot eines bereits installierten 3D-Modells. Für die auswählbare Modellbibliothek wird noch eine freigegebene 3D-Datei benötigt. Das Bild wird von der Herstellerwebsite geladen; der Visualizer selbst funktioniert vollständig offline.
+
+<details>
+<summary>Nachweis des tatsächlichen Modellaustauschs – mitgeliefertes Demomodell</summary>
 
 | Original – Jet Ranger | Ausgetauscht – Generic RC Helicopter Demo |
 |:---:|:---:|
 | ![Originales Jet-Ranger-Modell von Rotorflight](docs/preview/original.jpg) | ![Ausgetauschtes Demo-Modell nach dem Patchen](docs/preview/custom.jpg) |
 
 Links aus der [originalen Rotorflight-2.3.0-Modelldatei](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models) gerendert. Rechts aus der tatsächlichen glTF-Datei nach dem Patchen einer separaten Testkopie mit dem mitgelieferten Demo-Modell. Identische Kameraperspektive und Beleuchtung. Dies sind Modellrenderings, keine Live-Screenshots aus dem Rotorflight-GUI. Das originale Modell ist nicht Teil der mitgelieferten Modellbibliothek.
+
+</details>
 
 ## Download
 

@@ -8,13 +8,24 @@ This is an independent, unofficial visual customization tool. It does **not** ma
 
 [Deutsch / German instructions](README.de.md) · [Download / Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) · [Report a problem](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/issues)
 
-## Before and after
+## Preview — from Jet Ranger to TRON 7.0 ELITE
+
+| Original Rotorflight model – Jet Ranger | Custom model target – TRON 7.0 ELITE |
+|:---:|:---:|
+| ![Original Rotorflight Jet Ranger, rendered from the original glTF](docs/preview/original.jpg) | [![Official TRON 7.0 ELITE Shock Blue/White/Orange product image](https://tronhelicopters.com/wp-content/uploads/2025/10/master_elite-scaled.jpg)](https://tronhelicopters.com/new-7-0-elite/) |
+
+The TRON 7.0 ELITE is the intended visual customization example. The right-hand image is the [official TRON product image](https://tronhelicopters.com/new-7-0-elite/), not a screenshot or a render of an installed 3D patch. An approved 3D model file is still needed before the ELITE can be added to the selectable catalogue. The product image is hosted on the manufacturer's website; the visualizer itself remains fully offline.
+
+<details>
+<summary>Verified model replacement — included generic demo</summary>
 
 | Original Rotorflight model – Jet Ranger | Replaced model – Generic RC Helicopter demo |
 |:---:|:---:|
 | ![Original Rotorflight Jet Ranger, rendered from the original glTF](docs/preview/original.jpg) | ![Generic RC helicopter after applying a model patch, rendered from the replaced glTF](docs/preview/custom.jpg) |
 
 The left image was rendered from the [original Rotorflight 2.3.0 Jet Ranger asset](https://github.com/rotorflight/rotorflight-configurator/tree/release/2.3.0/resources/models). The right image was rendered from the actual model file after applying the included demo through Heli Visualizer to an isolated copy of the original resources. Both use the same camera and lighting setup. These are model renders, not live Rotorflight GUI screenshots. The original Rotorflight model is not included in the tool's catalogue.
+
+</details>
 
 ## Features
 

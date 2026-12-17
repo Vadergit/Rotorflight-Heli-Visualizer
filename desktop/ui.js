@@ -26,6 +26,10 @@
  const oldButtons=updateButtons;
  updateButtons=()=>{oldButtons();$('chooseFolder').disabled=state.busy;$('apply').disabled=state.busy||!installation||!state.custom;$('reloadFolder').disabled=state.busy||!installation;$('restore').disabled=state.busy||!installation?.canRestore;launch.disabled=state.busy||!installation?.canLaunch;options.disabled=state.busy;document.body.classList.toggle('desktop-busy',state.busy)};
  function setInstall(result){
+  if(mac){
+   installPanel.querySelector('p.hint').textContent=result?.direct?'Das Modell wird direkt in Rotorflight installiert.':'Die offizielle Rotorflight-App bleibt unverändert.';
+   $('installHint').textContent=result?.direct?'Die Originalmodelle werden gesichert. Starte Rotorflight danach wie gewohnt.':'Eine separate Rotorflight-App mit deinem Modell wird automatisch erstellt.';
+  }
   installation=result;state.reference=null;
   if(!result){$('installStatus').textContent='Nicht gefunden';$('installStatus').className='warn';$('folderPath').textContent='Bitte Rotorflight-Installation auswählen.';if(state.view==='original')state.view='custom';refresh();return}
   if(result.reference){try{state.reference=preview(result.reference)}catch(e){log('Referenzvorschau: '+e.message)}}

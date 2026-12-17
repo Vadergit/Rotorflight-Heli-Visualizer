@@ -4,7 +4,7 @@
 
 This is an independent, unofficial visual customization tool. It does **not** manage model profiles, flight-controller settings, firmware, mixer settings or flight tuning.
 
-> **No custom Rotorflight build required.** Use the unmodified official desktop build. The tool replaces the two visual resource files, preserves original assets and verifies the patch. On macOS the same official executable is used inside a separately copied and locally re-signed app bundle.
+> **No custom Rotorflight build required.** Use the unmodified official desktop build. The tool replaces the two visual resource files, preserves original assets and verifies the patch.
 
 [Deutsch / German instructions](README.de.md) · [Download / Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) · [Report a problem](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/issues)
 
@@ -42,22 +42,25 @@ The geometry conversion, [texture preparation](tools/prepare-elite-textures.py) 
 
 Download the **desktop app** from [GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). Choose the installer for your computer:
 
-| Platform | Installer (v1.7.0 Beta) |
+| Platform | Installer (v1.8.0 Beta) |
 |---|---|
-| Windows 10 / 11 (64-bit) | `Rotorflight-Heli-Visualizer-1.7.0-win-x64-Setup.exe` |
-| macOS Apple Silicon (M1/M2/M3/M4 etc.) | `Rotorflight-Heli-Visualizer-1.7.0-mac-arm64.dmg` |
-| macOS Intel | `Rotorflight-Heli-Visualizer-1.7.0-mac-x64.dmg` |
+| Windows 10 / 11 (64-bit) | `Rotorflight-Heli-Visualizer-1.8.0-win-x64-Setup.exe` |
+| macOS 14+ · Apple Silicon · **Compact** | `Rotorflight-Heli-Visualizer-1.8.0-compact-mac-arm64.zip` |
+| macOS Apple Silicon (M1/M2/M3/M4 etc.) | `Rotorflight-Heli-Visualizer-1.8.0-mac-arm64.dmg` |
+| macOS Intel | `Rotorflight-Heli-Visualizer-1.8.0-mac-x64.dmg` |
 
 The release appears once all platform builds and tests have passed. No browser, command line, Python, Node.js, Blender or separate patch files are required.
 
 1. Install the official Rotorflight Configurator separately, then close it completely.
-2. Install Heli Visualizer: double-click the Windows setup, or open the macOS DMG and drag the app to Applications.
+2. Install Heli Visualizer: double-click the Windows setup, or unzip the Compact archive or open the macOS DMG and drag the app to Applications.
 3. Open Heli Visualizer. It searches for Rotorflight automatically and preselects the **TRON 7.0 ELITE**. If several installations exist or none are found, choose the installation with the file picker.
 4. Select another model if desired, then click **Ausgewähltes Modell installieren** (Install selected model).
 5. Click **Rotorflight starten** (Launch Rotorflight) to open the customized configurator.
 
 **Windows:** the two loose model files in the installed official build are replaced. Windows may request administrator approval for a protected installation directory.  
-**macOS:** an independent, modified copy is created in your user Applications folder (e.g. `~/Applications/Rotorflight Configurator - Custom.app`). The official app is never modified. Each new installation creates a new copy; older copies are retained. The original can be selected again with **Original wiederherstellen**.
+**Compact for Apple Silicon** uses Swift and WebKit and includes both models in about 4.3 MB. It patches writable Rotorflight Configurator 2.3.0 bundles with unsealed resources directly and stops on protected bundles. It never creates a Custom app. Export personal models from Electron before switching and import them into Compact.
+
+**macOS (Electron DMG):** For writable NW.js bundles with linker-only signatures and unsealed resources, the desktop tool replaces the models directly. Launch Rotorflight as usual. “Original wiederherstellen” restores the backed-up models. Other installations use a separate Custom app under `~/Applications`.
 
 > Beta installer signing: the Windows installer does not yet have a verified publisher signature, and the macOS desktop app and modified Rotorflight copy are locally ad-hoc signed, not Developer ID signed/notarized. SmartScreen or Gatekeeper may warn or prevent launch. Do not disable operating-system protections. Official publisher signing/notarization is planned before a public stable release.
 
@@ -118,9 +121,9 @@ No aircraft configuration, firmware, compiled JavaScript, or Rotorflight source 
 
 **Windows:** select the same directory and choose **Original wiederherstellen** (*Restore original*) in the desktop app.
 
-**macOS:** keep the original official app and use it whenever you wish. Choose **Original wiederherstellen** to switch the launch button back to the untouched original. Existing custom copies are retained.
+**macOS:** Choose **Original wiederherstellen** to restore the original files in place. For a separate Electron copy, the button switches back to the original app.
 
-Backups verify byte-for-byte original contents and the last installed patch. If Rotorflight or another tool has changed a patched file, restoration refuses to overwrite it. Applying a new patch records the updated file as the new original while retaining backup history. Keep `rfmm-backup.json`, original textures/buffers and your exported patch.
+Backups verify byte-for-byte original contents and the last installed patch. If Rotorflight or another tool has changed a patched file, restoration refuses to overwrite it. Compact refuses to overwrite externally changed files. Keep `rfmm-backup.json`, original textures/buffers and your exported patch.
 
 After updating Rotorflight, use the new official build and reapply the saved patch. Always check that roll, pitch and yaw in the visual display follow the actual helicopter, with blades removed. Do not change flight-controller alignment just to compensate for an incorrectly rotated custom model.
 
@@ -130,7 +133,7 @@ After updating Rotorflight, use the new official build and reapply the saved pat
 - The patcher supports official desktop installations exposing both loose glTF model files. Signed executable archives, closed `app.nw` packages, the official online web configurator and Android packages are not patched.
 - On Windows, the [official portable ZIP](https://github.com/rotorflight/rotorflight-configurator/releases) is an alternative if the installer hides or locks loose files.
 - On macOS, the official DMG must expose the loose model files inside its app bundle. Local signature integrity is verified, but this is not equivalent to Apple notarization or a guarantee of launch on every macOS/NW.js build.
-- **v1.7.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
+- **v1.8.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
 
 ## Development
 
@@ -146,6 +149,8 @@ The macOS and Windows integration tests are platform-specific:
 
 ```bash
 # macOS
+bash mac/build.sh
+bash mac/test.sh --fixture
 bash tests/macos-test.sh
 # Windows PowerShell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/windows-test.ps1

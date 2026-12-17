@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 — Compact Mac beta
+
+- New Apple Silicon ZIP with a native Swift/WebKit executable, bundled TRON and demo models, and no Electron runtime.
+- Direct install and verified restore in writable, unsealed Rotorflight 2.3.0 bundles. The compact app never creates a Custom copy.
+- Electron DMGs remain available for Intel, existing personal libraries and the copy workflow. Fix NW.js helper signing for that workflow.
+- WebKit uses separate library storage. Export personal models from Electron before switching.
+
+
 ## 1.7.0 — Desktop Beta
 
 - Standalone Windows NSIS installer and macOS DMG for Apple Silicon and Intel.

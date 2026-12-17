@@ -115,9 +115,24 @@ function restore(dir,tmp) {
     return todo.length;
 }
 function signCopy(bundle) {
-    // Changing sealed resources invalidates the vendor signature. Ad-hoc sign only the
-    // staged outer app, preserving entitlements and runtime flags; do not change nested
-    // code, quarantine attributes, Gatekeeper, SIP, or other security settings.
+    // Rotorflight 2.3.0 arm64 ships NW.js bundles with linker-only signatures.
+    // Seal those bundles inside out, leaving vendor-signed components alone.
+    var framework=bundle+'/Contents/Frameworks/nwjs Framework.framework';
+    function sealLinkerBundle(path) {
+        if (!inside(path,bundle)) throw Error('Ungültiger Bundle-Pfad: '+path);
+        var info=shell('/usr/bin/codesign -dv '+quote(path)+' 2>&1');
+        if (info.indexOf('linker-signed')!==-1)
+            shell('/usr/bin/codesign --force --sign - --timestamp=none --preserve-metadata=entitlements,flags '+quote(path));
+    }
+    if (isDirectory(framework)) {
+        var helpers=framework+'/Helpers';
+        if (isDirectory(helpers)) {
+            var files=ObjC.deepUnwrap(fm.contentsOfDirectoryAtPathError($(helpers),null));
+            files.filter(function(name){return /^nwjs Helper.*[.]app$/.test(name);})
+                 .forEach(function(name){sealLinkerBundle(helpers+'/'+name);});
+        }
+        sealLinkerBundle(framework);
+    }
     var signed=true;
     try { shell('/usr/bin/codesign -d '+quote(bundle)); } catch(e) { signed=false; }
     var preserve=signed?' --preserve-metadata=entitlements,flags':'';

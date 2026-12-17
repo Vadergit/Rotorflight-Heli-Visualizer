@@ -16,6 +16,13 @@ async function ps(action,dir,file){
 const settingsFile=()=>path.join(app.getPath('userData'),'installation.json');
 async function saved(){try{return JSON.parse(await fs.readFile(settingsFile(),'utf8'))}catch{return {}}}
 async function save(){if(!selected)return;try{await fs.mkdir(app.getPath('userData'),{recursive:true});await fs.writeFile(settingsFile(),JSON.stringify({source:selected.source,custom:selected.custom||null}),'utf8')}catch{/* selection is still valid for this session */}}
+async function directAvailable(source,dir){
+ if(!mac||!dir.startsWith((await fs.realpath(source))+'/Contents/Resources/'))return false;
+ try{
+  const {stderr}=await exec('/usr/bin/codesign',['-dv',source],{env:{...process.env,LC_ALL:'C'}});
+  return stderr.includes('linker-signed')&&stderr.includes('Sealed Resources=none')&&await core.canWrite(dir);
+ }catch{return false}
+}
 async function openSelection(source,custom=null){
  if(mac&&!source.toLowerCase().endsWith('.app'))throw Error('Bitte die Rotorflight .app auswählen.');
  const dir=await core.modelDir(source,process.platform)||(win?await ps('Locate',source):null);
@@ -24,13 +31,15 @@ async function openSelection(source,custom=null){
  const exe=win?await core.winExecutable(real):null;
  // Only accept a persisted custom app in our own destination folder, with the expected name.
  if(mac&&custom){const folder=path.join(os.homedir(),'Applications');if(path.dirname(custom)!==folder||! / - Custom( \d+)?\.app$/i.test(custom)||!await core.modelDir(custom,'darwin'))custom=null}
- if(mac){const original=await core.inspect(real);if(original.patched||original.changed)throw Error('Bitte die unveränderte offizielle Rotorflight-App auswählen, nicht eine bereits gepatchte Kopie.');}
- selected={source,dir:real,exe,custom};await save();return status();
+ const direct=await directAvailable(source,real);
+ if(direct)custom=null;
+ if(mac&&!direct){const original=await core.inspect(real);if(original.patched||original.changed)throw Error('Bitte die unveränderte offizielle Rotorflight-App auswählen, nicht eine bereits gepatchte Kopie.');}
+ selected={source,dir:real,exe,custom,direct};await save();return status();
 }
 async function status(){
  if(!selected)return null;
  const result=await core.inspect(selected.dir);
- return {...result,path:selected.source,modelsPath:selected.dir,customPath:selected.custom||null,
+ return {...result,direct:selected.direct,path:selected.source,modelsPath:selected.dir,customPath:selected.custom||null,
    canRestore:mac?!!selected.custom||result.canRestore:result.canRestore,canLaunch:mac||!!selected.exe};
 }
 async function discover(){
@@ -46,7 +55,7 @@ async function choose(){
  return openSelection(res.filePaths[0]);
 }
 async function confirmAction(restore=false){
- const detail=mac?(restore?'Die offizielle App bleibt unverändert. Die Custom-App wird nicht gelöscht.':'Eine separate Rotorflight-App wird in deinem Benutzerordner „Applications“ erstellt. Sie wird lokal signiert; die offizielle App bleibt unverändert.'):'Nur die visuellen glTF-Dateien werden '+(restore?'wiederhergestellt.':'ersetzt. Originaldateien werden gesichert. Bei geschütztem Installationsordner erscheint eine Windows-Berechtigungsabfrage.');
+ const detail=selected.direct?(restore?'Die gesicherten Originalmodelle werden direkt in Rotorflight wiederhergestellt.':'Die Modelle werden direkt in '+selected.source+' ersetzt. Die Originalmodelle werden gesichert.'):mac?(restore?'Die offizielle App bleibt unverändert. Die Custom-App wird nicht gelöscht.':'Eine separate Rotorflight-App wird in deinem Benutzerordner „Applications“ erstellt. Sie wird lokal signiert; die offizielle App bleibt unverändert.'):'Nur die visuellen glTF-Dateien werden '+(restore?'wiederhergestellt.':'ersetzt. Originaldateien werden gesichert. Bei geschütztem Installationsordner erscheint eine Windows-Berechtigungsabfrage.');
  const r=await dialog.showMessageBox(window,{type:'question',title:'Rotorflight Heli Visualizer',message:'Rotorflight zuerst vollständig schliessen.',detail,buttons:['Abbrechen',restore?'Original wiederherstellen':'Modell installieren'],defaultId:1,cancelId:0});
  return r.response===1;
 }
@@ -57,20 +66,26 @@ async function apply(patch){
  try{
   const file=path.join(temp,'model.rfmodel');await fs.writeFile(file,JSON.stringify(p),{mode:0o600,flag:'wx'});
   if(win){const elevated=!await core.canWrite(selected.dir);await ps(elevated?'ElevateApply':'Apply',selected.dir,file)}
-  else{
+  else if(selected.direct){
+   if(!await directAvailable(selected.source,selected.dir))throw Error('Installation geändert. Bitte neu auswählen.');
+   await core.directModels(selected.dir,p);
+  }else{
    const destination=await core.customDestination(selected.source,path.join(os.homedir(),'Applications'));
    await exec('/usr/bin/osascript',['-l','JavaScript',helper('macos-assistant.js'),'--apply',file,selected.source,destination],{timeout:300000,maxBuffer:1024*1024});
    if(!await core.modelDir(destination,'darwin'))throw Error('Custom-App wurde nicht korrekt erstellt.');
    selected.custom=destination;await save();
   }
-  return {installation:await status(),message:mac?'Custom-App erstellt. Du kannst Rotorflight jetzt starten.':'Modell installiert. Original gesichert und Prüfsumme verifiziert.'};
+  return {installation:await status(),message:mac&&!selected.direct?'Custom-App erstellt. Du kannst Rotorflight jetzt starten.':'Modell installiert. Original gesichert und Prüfsumme verifiziert.'};
  }finally{await fs.rm(temp,{recursive:true,force:true})}
 }
 async function restore(){
  if(!selected)throw Error('Rotorflight zuerst auswählen.');if(!await confirmAction(true))return {cancelled:true};
  if(win){await ps(await core.canWrite(selected.dir)?'Restore':'ElevateRestore',selected.dir)}
- else {selected.custom=null;await save()}
- return {installation:await status(),message:mac?'Original wieder ausgewählt. Die separate Custom-App bleibt erhalten.':'Originalmodelle wiederhergestellt.'};
+ else if(selected.direct){
+  if(!await directAvailable(selected.source,selected.dir))throw Error('Installation geändert. Bitte neu auswählen.');
+  await core.directModels(selected.dir);
+ }else {selected.custom=null;await save()}
+ return {installation:await status(),message:mac&&!selected.direct?'Original wieder ausgewählt. Die separate Custom-App bleibt erhalten.':'Originalmodelle wiederhergestellt.'};
 }
 async function launch(){
  if(!selected)throw Error('Rotorflight zuerst auswählen.');

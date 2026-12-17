@@ -58,6 +58,16 @@ jobs:
         with:
           node-version: '22'
       - run: bash tests/macos-test.sh
+      - name: Build and test compact Apple Silicon app
+        run: |
+          test "$(uname -m)" = arm64
+          bash mac/build.sh
+          bash mac/test.sh --fixture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-compact
+          path: dist/*-compact-mac-arm64.zip*
+          if-no-files-found: error
       - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
       - run: npm ci --no-audit --no-fund
       - run: npm run build:mac
@@ -91,7 +101,8 @@ jobs:
           test -f "dist/installers/Rotorflight-Heli-Visualizer-$VERSION-mac-x64.dmg"
           test -f "dist/installers/Rotorflight-Heli-Visualizer-$VERSION-mac-arm64.dmg"
           cd dist/installers
-          sha256sum *.exe *.dmg > SHA256SUMS.txt
+          sha256sum -c "Rotorflight-Heli-Visualizer-$VERSION-compact-mac-arm64.zip.sha256"
+          sha256sum *.exe *.dmg *.zip > SHA256SUMS.txt
       - name: Publish beta prerelease
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -103,5 +114,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists. Bump VERSION for a new release."
           else
-            gh release create "$TAG" dist/installers/* --target "$GITHUB_SHA" --title "Rotorflight Heli Visualizer $TAG (Desktop Beta)" --prerelease --notes "Standalone Windows installer and Apple Silicon / Intel macOS disk images. TRON 7.0 ELITE included. No separate browser, terminal, Node.js or Python installation required. Automated native helper and model tests passed. Publisher signing/notarization and real Rotorflight GUI/device tests are still pending."
+            gh release create "$TAG" dist/installers/* --target "$GITHUB_SHA" --title "Rotorflight Heli Visualizer $TAG (Desktop Beta)" --prerelease --notes "Apple Silicon: use the compact ZIP for direct model installation in writable, unsealed Rotorflight 2.3.0 bundles (macOS 14+). Export personal Electron libraries before switching. Windows installer and legacy Mac DMGs also included. TRON 7.0 ELITE included. No separate browser, terminal, Node.js or Python installation required. Automated native helper and model tests passed. Publisher signing/notarization and real Rotorflight GUI/device tests are still pending."
           fi

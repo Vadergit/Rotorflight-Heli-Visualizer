@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "generic-demo",
+      "name": "Generic RC Helicopter – Demo",
+      "manufacturer": "Generic",
+      "description": "Eigenständig erstelltes, vereinfachtes Testmodell. Kein reales Herstellerprodukt.",
+      "author": "Rotorflight Heli Visualizer",
+      "license": "Originales Projekt-Demomodell; keine Drittanbieter-Geometrie",
+      "file": "generic-demo.gltf",
+      "preset": {
+        "target": "both",
+        "autoScale": true,
+        "scale": 1,
+        "rotation": [0, 0, 0],
+        "position": [0, 0, 0],
+        "pivot": "original"
+      }
+    }
+  ]
+}

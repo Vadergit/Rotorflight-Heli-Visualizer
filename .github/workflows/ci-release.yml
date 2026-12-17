@@ -21,8 +21,10 @@ jobs:
           python-version: '3.12'
       - run: python3 build.py --check
       - run: node --check src/visualizer.js
+      - run: node --check src/library.js
       - run: node --check src/macos-assistant.js
       - run: node tests/visualizer.test.cjs
+      - run: node tests/library.test.cjs
       - run: |
           for file in *.command tests/macos-test.sh; do bash -n "$file"; done
   windows:

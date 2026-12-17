@@ -4,7 +4,7 @@ Das Tool tauscht den **3D-Helikopter im offiziellen Rotorflight Configurator** a
 
 ## Download
 
-[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.1.0 (Beta).
+[GitHub Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases) oder [Quellcode als ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip). ZIP vollständig entpacken. Die aktuelle Version ist v1.2.0 (Beta).
 
 ## Windows
 
@@ -30,6 +30,16 @@ Wenn die Installation unter «Programme» geschützt ist: **Patch-Datei exportie
 Falls eine `.command`-Datei nach dem Entpacken nicht direkt startet, im Terminal im entpackten Ordner `bash Start-macOS.command` bzw. `bash Mac-Patch-Assistant.command` ausführen.
 
 **Wichtig zur App-Signatur:** Eine Änderung am Inhalt einer macOS-App macht die Herstellersignatur ungültig. Die Custom-Kopie erhält eine lokale Ad-hoc-Signatur; die Hersteller-Notarisierung gilt dafür nicht mehr. Der Assistent deaktiviert keine macOS-Sicherheitsfunktionen. Sollte deine Sicherheitsrichtlinie oder die NW.js-Laufzeit den Start blockieren, die offizielle Original-App weiterverwenden und die Fehlermeldung melden.
+
+## 3D-Modellbibliothek
+
+- **Mitgeliefert:** Fertige 3D-Modelle können direkt ausgewählt und in Rotorflight installiert werden. Aktuell ist ein generisches, eigens erstelltes Demo-Modell enthalten.
+- **Meine Modelle:** Eigene CAD-Modelle importieren, ausrichten und mit den Einstellungen speichern. Beim nächsten Laden sind Skalierung, Drehpunkt, Position, Ausrichtung und CW/CCW wieder eingestellt.
+- Die Bibliothek lässt sich nach Name oder Hersteller durchsuchen und als `.rflibrary` exportieren, auf einem anderen Computer importieren oder weitergeben.
+- Bestehende `.rfmodel`-Patch-Dateien können ebenfalls importiert werden.
+- Browser-Speicher wird verwendet, falls verfügbar. Bei einem Browser-/Versionswechsel ist der Bibliotheksexport als Backup wichtig.
+- Die öffentliche Bibliothek liegt im Repository unter `models/catalog.json` und `models/`. Neue freigegebene Modelle hinzufügen, `python3 build.py` ausführen und veröffentlichen. Der Katalog wird offline in die HTML-Datei eingebettet.
+- Keine Hersteller-Modelle ohne geklärte Nutzungsrechte veröffentlichen.
 
 ## Modell und Backup
 

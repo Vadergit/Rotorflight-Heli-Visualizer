@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — Beta
+- Added searchable offline shared catalogue and personal model library.
+- Save and reload model geometry, scale, rotation, pivot, position and CW/CCW selection.
+- Local browser persistence with portable .rflibrary backup/restore and .rfmodel import.
+- Included one original generic demo asset; shared catalogue is ready for approved manufacturer models.
+
 ## 1.1.0 — Beta
 - Renamed the project to Rotorflight Heli Visualizer.
 - Added macOS native JXA/AppleScript assistant for Intel and Apple Silicon, using only built-in tools.

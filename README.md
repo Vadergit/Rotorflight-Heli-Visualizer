@@ -13,6 +13,7 @@ This is an independent, unofficial visual customization tool. It does **not** ma
 | Feature | Windows | macOS |
 |---|:---:|:---:|
 | Local browser-based 3D preview, rotate / zoom | ✓ | ✓ |
+| Ready-to-use catalogue and personal model library | ✓ | ✓ |
 | GLB, glTF 2.0, STL, OBJ import | ✓ | ✓ |
 | Scale, rotation, origin and offset | ✓ | ✓ |
 | CW / CCW model selection | ✓ | ✓ |
@@ -26,7 +27,7 @@ All processing is local. No account, upload, cloud service or driver is needed. 
 
 ## Download and quick start
 
-1. Download **Rotorflight-Heli-Visualizer-v1.1.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
+1. Download **Rotorflight-Heli-Visualizer-v1.2.0.zip** from [Releases](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/releases). If no release is available yet, use [Code → Download ZIP](https://github.com/Vadergit/Rotorflight-Heli-Visualizer/archive/refs/heads/main.zip).
 2. Extract the entire ZIP. Do not run files directly inside the archive.
 3. Close Rotorflight.
 4. Use the instructions for your operating system below.
@@ -54,6 +55,24 @@ All processing is local. No account, upload, cloud service or driver is needed. 
 **Why an app copy?** Changing resources inside a signed macOS app invalidates its vendor signature. The assistant keeps the official app intact, uses the system `codesign` tool to ad-hoc sign the new local copy, preserves original entitlements and flags, and verifies its signature with nested code checks. It does *not* change Gatekeeper, SIP or quarantine, and it does not require `sudo`. The copy is no longer vendor-signed/notarized; local security policy or runtime library validation may still prevent execution. If your Mac refuses it, keep using the original and report the exact diagnostic. Do not disable system security to run the copy.
 
 If a `.command` shortcut is not marked executable after extraction, open Terminal in the extracted folder and run `bash Start-macOS.command` or `bash Mac-Patch-Assistant.command`. These launchers use only standard macOS tools.
+
+## 3D model library
+
+The **3D-Modellbibliothek** panel lets you search and select ready-to-use entries, including their saved scale, orientation, position, origin and CW/CCW target. Select a model, inspect the preview, then apply or export a patch as before.
+
+- **Mitgeliefert (included):** an offline catalogue compiled into the standalone HTML. The initial catalogue contains one original, generic low-poly demo helicopter, not a branded or manufacturer model.
+- **Meine Modelle (personal):** import a model, configure it and use **Aktuelles Modell mit Einstellungen speichern**. Models and their presets are stored locally in the browser (IndexedDB where available). If storage is unavailable, the library works for the current session.
+- **Backup/share:** export the personal library as a `.rflibrary` file; import it on another computer or a newer version. Existing ready-to-install `.rfmodel` files can also be imported without applying a second scale or transformation.
+- Nothing is uploaded; the local library does not publish your CAD data or models to GitHub.
+
+### Adding a shared, ready-to-use helicopter
+
+1. Obtain a model that you have the rights to redistribute. Do not add third-party manufacturer assets without permission.
+2. Export the configured model as a self-contained glTF 2.0. Place it in `models/`.
+3. Add metadata to [models/catalog.json](models/catalog.json): unique ID, display name, manufacturer, author, rights/licence, filename and preset. Use the included demo as a schema example.
+4. Run `python3 build.py` to embed the catalogue, and run the tests. Commit the model, manifest and generated HTML. A new release automatically includes the catalogue offline.
+
+For a baked glTF exported by the visualizer, use `autoScale: false`, scale 1, zero rotation/position and `pivot: "original"` so the saved transformation is not applied twice. Use `target: "both"`, `"cw"` or `"ccw"`. Real TRON and other manufacturer models can be added later when approved model files are available.
 
 ## How model customization works
 
@@ -96,7 +115,7 @@ After updating Rotorflight, use the new official build and reapply the saved pat
 - The patcher supports official desktop installations exposing both loose glTF model files. Signed executable archives, closed `app.nw` packages, the official online web configurator and Android packages are not patched.
 - On Windows, the [official portable ZIP](https://github.com/rotorflight/rotorflight-configurator/releases) is an alternative if the installer hides or locks loose files.
 - On macOS, the official DMG must expose the loose model files inside its app bundle. Local signature integrity is verified, but this is not equivalent to Apple notarization or a guarantee of launch on every macOS/NW.js build.
-- **v1.1.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
+- **v1.2.0 is beta.** Automated tests validate patch/restore on synthetic installations and code signing on a synthetic macOS bundle when the corresponding GitHub Actions jobs pass. Real Rotorflight GUI launch, USB connection and macOS Gatekeeper behavior must still be tested on actual machines. No physical flight-controller test has been performed here.
 
 ## Development
 
